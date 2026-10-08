@@ -1,0 +1,10 @@
+{{- $piece := .Get "piece" -}}
+{{- $options := .Get "options" -}}
+
+<ascii-art piece="{{ $piece }}"
+  {{- with $options }}
+    {{- $options = strings.TrimPrefix "'" . -}}
+    {{- $options = strings.TrimSuffix "'" $options -}}
+    options='{{ $options }}'
+  {{- end -}}
+></ascii-art>

@@ -5,6 +5,8 @@ title = 'Search Autocomplete'
 tags=['technical',"golang"]
 +++
 
+{{< ascii piece="earthrise" >}}
+
 in this blog, i will try to explain how i built a 3-tier search autocomplete system using the google books ngram dataset. the dataset is not an actual search queries dataset, so i will also explain how i curated it.
 
 we will be building around the problem of `designing top k most searched queries`.

@@ -6,8 +6,8 @@ params:
   mainSections: ["technical", "golang", "llm"]
   # add the icons to the home profile/landing page
   homeInfoParams:
-    Title: Hi There, Welcome!
-    Content: Hope you'll like the content
+    Title:
+    Content: Hope you'll like the content {{< ascii piece="dissolve" options='{"words":["hello","namaste","hola"]}' >}}
 
   socialIcons:
     - name: "Github"
