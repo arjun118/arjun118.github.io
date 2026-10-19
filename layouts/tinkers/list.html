@@ -1,0 +1,109 @@
+{{- define "main" }}
+
+{{- if not .IsHome | and .Title }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>
+    {{ .Title }}
+    {{- if and (or (eq .Kind `term`) (eq .Kind `section`)) (.Param "ShowRssButtonInSectionTermList") }}
+    {{- with .OutputFormats.Get "rss" }}
+    <a href="{{ .RelPermalink }}" title="RSS" aria-label="RSS">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" height="23">
+        <path d="M4 11a9 9 0 0 1 9 9" />
+        <path d="M4 4a16 16 0 0 1 16 16" />
+        <circle cx="5" cy="19" r="1" />
+      </svg>
+    </a>
+    {{- end }}
+    {{- end }}
+  </h1>
+  {{- if .Description }}
+  <div class="post-description">
+    {{ .Description | markdownify }}
+  </div>
+  {{- end }}
+</header>
+{{- end }}
+
+{{- if .Content }}
+<div class="post-content md-content">
+  {{- if not (.Param "disableAnchoredHeadings") }}
+  {{- partial "anchored_headings.html" .Content -}}
+  {{- else }}{{ .Content }}{{ end }}
+</div>
+{{- end }}
+
+<div class="tinkers-grid">
+  {{- range .Pages }}
+  <article class="project-card">
+    {{- if .Params.cover.image }}
+    <div class="project-card-media">
+      <a href="{{ .RelPermalink }}" aria-label="{{ .Title }}">
+        <img src="{{ .Params.cover.image | relURL }}" alt="{{ .Title }}" loading="lazy" />
+      </a>
+    </div>
+    {{- else if .Params.ascii }}
+    <div class="project-card-media project-card-ascii">
+      <a href="{{ .RelPermalink }}" aria-label="{{ .Title }}">
+        {{- if reflect.IsMap .Params.ascii }}
+          <ascii-art piece="{{ .Params.ascii.piece }}"{{ with .Params.ascii.options }} options='{{ . }}'{{ end }}></ascii-art>
+        {{- else if strings.Contains .Params.ascii "<" }}
+          {{ $.RenderString .Params.ascii }}
+        {{- else }}
+          <ascii-art piece="{{ .Params.ascii }}"></ascii-art>
+        {{- end }}
+      </a>
+    </div>
+    {{- else if .Params.ascii_piece }}
+    <div class="project-card-media project-card-ascii">
+      <a href="{{ .RelPermalink }}" aria-label="{{ .Title }}">
+        <ascii-art piece="{{ .Params.ascii_piece }}"{{ with .Params.ascii_options }} options='{{ . }}'{{ end }}></ascii-art>
+      </a>
+    </div>
+    {{- end }}
+
+    <div class="project-card-body">
+      <h2 class="project-card-title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </h2>
+      {{- with .Description | default .Summary }}
+      <p class="project-card-desc">{{ . | plainify }}</p>
+      {{- end }}
+    </div>
+
+    <footer class="project-card-footer">
+      <div class="project-card-links">
+        {{- with .Params.github }}
+        <a href="{{ . }}" class="project-card-btn project-card-btn-github" target="_blank" rel="noopener noreferrer" title="View Source on GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        {{- end }}
+
+        {{- with .Params.demo }}
+        <a href="{{ . }}" class="project-card-btn project-card-btn-demo" target="_blank" rel="noopener noreferrer" title="Live Demo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>Demo</span>
+        </a>
+        {{- end }}
+      </div>
+
+      <a href="{{ .RelPermalink }}" class="project-card-writeup" title="Read writeup">
+        <span>Writeup</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+    </footer>
+  </article>
+  {{- end }}
+</div>
+
+{{- end }}

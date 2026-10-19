@@ -42,7 +42,11 @@ menu:
       name: "Technical"
       url: "/technical/"
       weight: 4
+    - identifier: "tinkers"
+      name: "Tinkers"
+      url: "/tinkers/"
+      weight: 5
     - identifier: "others"
       name: "Others"
       url: "/others/"
-      weight: 5
+      weight: 6
