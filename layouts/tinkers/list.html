@@ -43,24 +43,6 @@
         <img src="{{ .Params.cover.image | relURL }}" alt="{{ .Title }}" loading="lazy" />
       </a>
     </div>
-    {{- else if .Params.ascii }}
-    <div class="project-card-media project-card-ascii">
-      <a href="{{ .RelPermalink }}" aria-label="{{ .Title }}">
-        {{- if reflect.IsMap .Params.ascii }}
-          <ascii-art piece="{{ .Params.ascii.piece }}"{{ with .Params.ascii.options }} options='{{ . }}'{{ end }}></ascii-art>
-        {{- else if strings.Contains .Params.ascii "<" }}
-          {{ $.RenderString .Params.ascii }}
-        {{- else }}
-          <ascii-art piece="{{ .Params.ascii }}"></ascii-art>
-        {{- end }}
-      </a>
-    </div>
-    {{- else if .Params.ascii_piece }}
-    <div class="project-card-media project-card-ascii">
-      <a href="{{ .RelPermalink }}" aria-label="{{ .Title }}">
-        <ascii-art piece="{{ .Params.ascii_piece }}"{{ with .Params.ascii_options }} options='{{ . }}'{{ end }}></ascii-art>
-      </a>
-    </div>
     {{- end }}
 
     <div class="project-card-body">
