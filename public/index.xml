@@ -2,24 +2,31 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Cicada&#39;s Blog</title>
-    <link>http://localhost:1313/</link>
+    <link>https://arjun118.github.io/</link>
     <description>Recent content on Cicada&#39;s Blog</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 19 Oct 2026 12:00:00 +0530</lastBuildDate>
-    <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 03 Nov 2026 23:00:00 +0530</lastBuildDate>
+    <atom:link href="https://arjun118.github.io/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>jobq</title>
+      <link>https://arjun118.github.io/tinkers/jobq/</link>
+      <pubDate>Tue, 03 Nov 2026 23:00:00 +0530</pubDate>
+      <guid>https://arjun118.github.io/tinkers/jobq/</guid>
+      <description>A production-grade distributed job queue in Go with PostgreSQL durable leases, retries, and heartbeats.</description>
+    </item>
     <item>
       <title>OCR Lab</title>
-      <link>http://localhost:1313/tinkers/ocr-lab/</link>
+      <link>https://arjun118.github.io/tinkers/ocr-lab/</link>
       <pubDate>Mon, 19 Oct 2026 12:00:00 +0530</pubDate>
-      <guid>http://localhost:1313/tinkers/ocr-lab/</guid>
+      <guid>https://arjun118.github.io/tinkers/ocr-lab/</guid>
       <description>High-Throughput Local Document Intelligence &amp;amp; Hybrid Presentation OCR powered by Indra ONNX Runtime.</description>
     </item>
     <item>
       <title>Search Autocomplete</title>
-      <link>http://localhost:1313/technical/search_autocomplete/</link>
+      <link>https://arjun118.github.io/technical/search_autocomplete/</link>
       <pubDate>Sun, 06 Sep 2026 12:03:23 +0530</pubDate>
-      <guid>http://localhost:1313/technical/search_autocomplete/</guid>
+      <guid>https://arjun118.github.io/technical/search_autocomplete/</guid>
       <description>&lt;ascii-art piece=&#34;earthrise&#34;&gt;&lt;/ascii-art&gt;
 
 &lt;p&gt;in this blog, i will try to explain how i built a 3-tier search autocomplete system using the google books ngram dataset. the dataset is not an actual search queries dataset, so i will also explain how i curated it.&lt;/p&gt;
@@ -37,25 +44,10 @@
 &lt;p&gt;every dataset will be formatted into&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Building a Vod Backend in Golang Part 3</title>
-      <link>http://localhost:1313/technical/building_a_vod_backend_in_golang_part_3/</link>
-      <pubDate>Sun, 16 Aug 2026 00:37:30 +0530</pubDate>
-      <guid>http://localhost:1313/technical/building_a_vod_backend_in_golang_part_3/</guid>
-      <description>&lt;h1 id=&#34;what-will-be-implement&#34;&gt;What will be implement&lt;/h1&gt;
-&lt;ol&gt;
-&lt;li&gt;postgres db&lt;/li&gt;
-&lt;li&gt;a migration container&lt;/li&gt;
-&lt;li&gt;backend-api&lt;/li&gt;
-&lt;li&gt;backend-worker&lt;/li&gt;
-&lt;li&gt;transactional outbox to solve dual-writes&lt;/li&gt;
-&lt;li&gt;redis stream (we will move away from redis list for our transcode jobs queue)&lt;/li&gt;
-&lt;/ol&gt;</description>
-    </item>
-    <item>
       <title>Building a Vod Backend in Golang Part 2</title>
-      <link>http://localhost:1313/technical/building_a_vod_backend_in_golang_part_2/</link>
+      <link>https://arjun118.github.io/technical/building_a_vod_backend_in_golang_part_2/</link>
       <pubDate>Thu, 18 Jun 2026 23:54:25 +0530</pubDate>
-      <guid>http://localhost:1313/technical/building_a_vod_backend_in_golang_part_2/</guid>
+      <guid>https://arjun118.github.io/technical/building_a_vod_backend_in_golang_part_2/</guid>
       <description>&lt;p&gt;we will be introducing nginx now, as a reverse proxy (acts on behalf of servers to field incoming client requests securely)&lt;/p&gt;
 &lt;p&gt;imma keep the name of the approaches simple&lt;/p&gt;
 &lt;ol&gt;
@@ -71,18 +63,18 @@
     </item>
     <item>
       <title>Building a Vod Backend in Golang - Part 1</title>
-      <link>http://localhost:1313/technical/building_a_vod_backend_in_golang_part_1/</link>
+      <link>https://arjun118.github.io/technical/building_a_vod_backend_in_golang_part_1/</link>
       <pubDate>Tue, 16 Jun 2026 23:21:46 +0530</pubDate>
-      <guid>http://localhost:1313/technical/building_a_vod_backend_in_golang_part_1/</guid>
+      <guid>https://arjun118.github.io/technical/building_a_vod_backend_in_golang_part_1/</guid>
       <description>&lt;p&gt;In this series (hope i continue to build this) we wil learn about building a scalable (eventually) video-on-demand backend in golang.&lt;/p&gt;
 &lt;p&gt;We will go through a few naive implementations until we reach some architecture which is actually scalable (we won&amp;rsquo;t be using any CDN here, but our final pattern will be resembling that, say you can swap out local imlementation of video delivery with cdn easily)&lt;/p&gt;
 &lt;p&gt;Code will be available at &lt;a href=&#34;https://github.com/arjun118/vod&#34;&gt;github&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Sampling Methods</title>
-      <link>http://localhost:1313/technical/sampling_methods/</link>
+      <link>https://arjun118.github.io/technical/sampling_methods/</link>
       <pubDate>Fri, 29 May 2026 21:57:46 +0530</pubDate>
-      <guid>http://localhost:1313/technical/sampling_methods/</guid>
+      <guid>https://arjun118.github.io/technical/sampling_methods/</guid>
       <description>&lt;p&gt;Let&amp;rsquo;s look at some sampling methods used to control the randomness of an LLM&amp;rsquo;s text generation.&lt;/p&gt;
 &lt;h1 id=&#34;background&#34;&gt;Background&lt;/h1&gt;
 &lt;p&gt;LLMs by nature are auto-regressive. Meaning the future values (tokens) are predicted by learning from its own past values&lt;/p&gt;
@@ -96,21 +88,21 @@
     </item>
     <item>
       <title>Self-Attention Variations</title>
-      <link>http://localhost:1313/technical/attention_variations/</link>
+      <link>https://arjun118.github.io/technical/attention_variations/</link>
       <pubDate>Fri, 08 May 2026 20:46:06 +0530</pubDate>
-      <guid>http://localhost:1313/technical/attention_variations/</guid>
+      <guid>https://arjun118.github.io/technical/attention_variations/</guid>
       <description>&lt;p&gt;As the title suggests, we will look at some self-attention mechanisms in this blog. These are by no means all the known attention mechanisms.
 I’m writing these based on my understanding while trying to keep the implementations accurate.&lt;/p&gt;
 &lt;h1 id=&#34;causal-scaled-dot-product-attention&#34;&gt;Causal Scaled dot product attention&lt;/h1&gt;
-&lt;p&gt;&lt;img alt=&#34;attention_formula&#34; loading=&#34;lazy&#34; src=&#34;http://localhost:1313/images/attention_formula.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;attention_formula&#34; loading=&#34;lazy&#34; src=&#34;https://arjun118.github.io/images/attention_formula.png&#34;&gt;&lt;/p&gt;
 &lt;p&gt;This is the original (“vanilla”) attention mechanism proposed in the Attention Is All You Need paper.&lt;/p&gt;
 &lt;p&gt;we will implement Causal (future tokens masked) scaled dot product self-attention&lt;/p&gt;</description>
     </item>
     <item>
       <title>Interfaces in Golang</title>
-      <link>http://localhost:1313/technical/interfaces_golang/</link>
+      <link>https://arjun118.github.io/technical/interfaces_golang/</link>
       <pubDate>Sat, 15 Nov 2025 13:11:24 +0530</pubDate>
-      <guid>http://localhost:1313/technical/interfaces_golang/</guid>
+      <guid>https://arjun118.github.io/technical/interfaces_golang/</guid>
       <description>&lt;p&gt;I am not familiar with the interfaces that exists in other languages, so i will try my best to explain what interfaces are in golang&lt;/p&gt;
 &lt;h1 id=&#34;introduction&#34;&gt;Introduction&lt;/h1&gt;
 &lt;p&gt;by now you should be knowing the terms , &lt;code&gt;concrete type&lt;/code&gt;, and &lt;code&gt;abstract type&lt;/code&gt;&lt;/p&gt;
@@ -130,9 +122,9 @@ I’m writing these based on my understanding while trying to keep the implement
     </item>
     <item>
       <title>Methods In Golang</title>
-      <link>http://localhost:1313/technical/methods_golang/</link>
+      <link>https://arjun118.github.io/technical/methods_golang/</link>
       <pubDate>Sun, 09 Nov 2025 20:09:57 +0530</pubDate>
-      <guid>http://localhost:1313/technical/methods_golang/</guid>
+      <guid>https://arjun118.github.io/technical/methods_golang/</guid>
       <description>&lt;p&gt;I am skipping functions and directly jumping in to methods. I will cover functions in detail but let&amp;rsquo;s get through methods
 quickly since it&amp;rsquo;s relatively a simple topic&lt;/p&gt;
 &lt;p&gt;If you are coming from any programming language, you are already familiar with methods.&lt;/p&gt;
@@ -145,9 +137,9 @@ quickly since it&amp;rsquo;s relatively a simple topic&lt;/p&gt;
     </item>
     <item>
       <title>Composite Data Types Golang</title>
-      <link>http://localhost:1313/technical/composite_data_types_golang/</link>
+      <link>https://arjun118.github.io/technical/composite_data_types_golang/</link>
       <pubDate>Wed, 01 Oct 2025 16:30:41 +0530</pubDate>
-      <guid>http://localhost:1313/technical/composite_data_types_golang/</guid>
+      <guid>https://arjun118.github.io/technical/composite_data_types_golang/</guid>
       <description>&lt;p&gt;Let&amp;rsquo;s go over some composite (aggregate data types) that go has to offer&lt;/p&gt;
 &lt;p&gt;We will be covering&lt;/p&gt;
 &lt;ul&gt;
@@ -163,9 +155,9 @@ quickly since it&amp;rsquo;s relatively a simple topic&lt;/p&gt;
     </item>
     <item>
       <title>Basic Data Types Golang</title>
-      <link>http://localhost:1313/technical/basic_data_types_golang/</link>
+      <link>https://arjun118.github.io/technical/basic_data_types_golang/</link>
       <pubDate>Mon, 15 Sep 2025 09:24:09 +0530</pubDate>
-      <guid>http://localhost:1313/technical/basic_data_types_golang/</guid>
+      <guid>https://arjun118.github.io/technical/basic_data_types_golang/</guid>
       <description>&lt;p&gt;In this blog, we will go over some basic data types of golang.&lt;/p&gt;
 &lt;p&gt;This is just me writing about what i learn&amp;rsquo;t in golang&lt;/p&gt;
 &lt;p&gt;Reference: &lt;a href=&#34;https://www.oreilly.com/library/view/the-go-programming/9780134190570/&#34;&gt;The Go Programming Language book&lt;/a&gt;&lt;/p&gt;
@@ -181,12 +173,12 @@ quickly since it&amp;rsquo;s relatively a simple topic&lt;/p&gt;
     </item>
     <item>
       <title>Difference Between Handler,Handlerfunc,Handle,Handlefunc in Go</title>
-      <link>http://localhost:1313/technical/difference_between_handler_handlerfunc_handle_handlefunc_in_go/</link>
+      <link>https://arjun118.github.io/technical/difference_between_handler_handlerfunc_handle_handlefunc_in_go/</link>
       <pubDate>Sat, 26 Apr 2025 18:09:29 +0000</pubDate>
-      <guid>http://localhost:1313/technical/difference_between_handler_handlerfunc_handle_handlefunc_in_go/</guid>
+      <guid>https://arjun118.github.io/technical/difference_between_handler_handlerfunc_handle_handlefunc_in_go/</guid>
       <description>&lt;p&gt;Let&amp;rsquo;s see what is the difference between Handler, HandlerFunc, Handle, HandleFunc in the net/http package in go and how to use them&lt;/p&gt;
 &lt;h1 id=&#34;handler&#34;&gt;Handler&lt;/h1&gt;
-&lt;p&gt;&lt;img alt=&#34;Handler definition&#34; loading=&#34;lazy&#34; src=&#34;http://localhost:1313/images/handler.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;Handler definition&#34; loading=&#34;lazy&#34; src=&#34;https://arjun118.github.io/images/handler.png&#34;&gt;&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;type: &lt;code&gt;interface&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -195,18 +187,18 @@ quickly since it&amp;rsquo;s relatively a simple topic&lt;/p&gt;
     </item>
     <item>
       <title>Little and Big Endian in Go</title>
-      <link>http://localhost:1313/technical/little_and_big_endian_in_go/</link>
+      <link>https://arjun118.github.io/technical/little_and_big_endian_in_go/</link>
       <pubDate>Mon, 14 Apr 2025 10:28:30 +0000</pubDate>
-      <guid>http://localhost:1313/technical/little_and_big_endian_in_go/</guid>
+      <guid>https://arjun118.github.io/technical/little_and_big_endian_in_go/</guid>
       <description>&lt;p&gt;Hey there, good to see you here.&lt;/p&gt;
 &lt;p&gt;I&amp;rsquo;ve picked up golang to learn this summer. so I thought building toy projects would be a good way to start with. In the process I stumbled upon &lt;a href=&#34;https://courses.calhoun.io/courses/cor_gophercises&#34;&gt;gophercises&lt;/a&gt; which is arguably one of the best resource to learn to while having fun&lt;/p&gt;
 &lt;p&gt;I was trying my hand at building a command line todo tool or task list &lt;a href=&#34;https://courses.calhoun.io/lessons/les_goph_35&#34;&gt;project in gophercises&lt;/a&gt;. tbh it&amp;rsquo;s pretty basic but i get to try out boltdb and the cobra tools which helps you in building command line applications faster.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Dockerize a Flask Application</title>
-      <link>http://localhost:1313/technical/dockerize_a_flask_application/</link>
+      <link>https://arjun118.github.io/technical/dockerize_a_flask_application/</link>
       <pubDate>Tue, 19 Nov 2024 15:55:42 +0000</pubDate>
-      <guid>http://localhost:1313/technical/dockerize_a_flask_application/</guid>
+      <guid>https://arjun118.github.io/technical/dockerize_a_flask_application/</guid>
       <description>&lt;blockquote&gt;
 &lt;p&gt;This blog assumes that you are familiar with docker and it&amp;rsquo;s basic concepts such as volumes (that&amp;rsquo;s the only concept we gonna use either way 😅).&lt;/p&gt;
 &lt;/blockquote&gt;

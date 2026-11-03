@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="auto">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>Sampling Methods | Cicada&#39;s Blog</title>
 <meta name="keywords" content="technical">
 <meta name="description" content="Let&rsquo;s look at some sampling methods used to control the randomness of an LLM&rsquo;s text generation.
@@ -18,16 +18,16 @@ each new word is generated based on the context of  all the words that were gene
 
 You can control this exact behaviour, how randomly you want your LLM to generate the next token">
 <meta name="author" content="Cicada">
-<link rel="canonical" href="http://localhost:1313/technical/sampling_methods/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.7d210f1d57fe26c1ca433caa6f2ec6b1f952a6d8fda1f898471f71727c2d89b3.css" integrity="sha256-fSEPHVf&#43;JsHKQzyqby7GsflSptj9ofiYRx9xcnwtibM=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="canonical" href="https://arjun118.github.io/technical/sampling_methods/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.ff38c610012e70324254cedc1267d9e47ccacb082d1523d5e3d5159d1d99d3b1.css" integrity="sha256-/zjGEAEucDJCVM7cEmfZ5HzKywgtFSPV49UVnR2Z07E=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://arjun118.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://arjun118.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://arjun118.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://arjun118.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://arjun118.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/technical/sampling_methods/">
+<link rel="alternate" hreflang="en" href="https://arjun118.github.io/technical/sampling_methods/">
 <noscript>
     <style>
         #theme-toggle,
@@ -74,13 +74,89 @@ You can control this exact behaviour, how randomly you want your LLM to generate
     }
 
 </script><script type="module" src="https://ascii.rest/ascii.js"></script>
+<meta property="og:url" content="https://arjun118.github.io/technical/sampling_methods/">
+  <meta property="og:site_name" content="Cicada&#39;s Blog">
+  <meta property="og:title" content="Sampling Methods">
+  <meta property="og:description" content="Let’s look at some sampling methods used to control the randomness of an LLM’s text generation.
+Background LLMs by nature are auto-regressive. Meaning the future values (tokens) are predicted by learning from its own past values
+next step in the sequence depends directly on the steps that came before it
+each new word is generated based on the context of all the words that were generated previously
+You can control this exact behaviour, how randomly you want your LLM to generate the next token">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="technical">
+    <meta property="article:published_time" content="2026-05-29T21:57:46+05:30">
+    <meta property="article:modified_time" content="2026-05-29T21:57:46+05:30">
+    <meta property="article:tag" content="Technical">
 
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sampling Methods">
+  <meta name="twitter:description" content="Let’s look at some sampling methods used to control the randomness of an LLM’s text generation.
+Background LLMs by nature are auto-regressive. Meaning the future values (tokens) are predicted by learning from its own past values
+next step in the sequence depends directly on the steps that came before it
+each new word is generated based on the context of all the words that were generated previously
+You can control this exact behaviour, how randomly you want your LLM to generate the next token">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Technical blogs",
+      "item": "https://arjun118.github.io/technical/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Sampling Methods",
+      "item": "https://arjun118.github.io/technical/sampling_methods/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Sampling Methods",
+  "name": "Sampling Methods",
+  "description": "Let\u0026rsquo;s look at some sampling methods used to control the randomness of an LLM\u0026rsquo;s text generation.\nBackground LLMs by nature are auto-regressive. Meaning the future values (tokens) are predicted by learning from its own past values\nnext step in the sequence depends directly on the steps that came before it\neach new word is generated based on the context of all the words that were generated previously\nYou can control this exact behaviour, how randomly you want your LLM to generate the next token\n",
+  "keywords": [
+    "technical"
+  ],
+  "articleBody": "Let’s look at some sampling methods used to control the randomness of an LLM’s text generation.\nBackground LLMs by nature are auto-regressive. Meaning the future values (tokens) are predicted by learning from its own past values\nnext step in the sequence depends directly on the steps that came before it\neach new word is generated based on the context of all the words that were generated previously\nYou can control this exact behaviour, how randomly you want your LLM to generate the next token\nLets draw an analogy. Lets say you and I are speaking and it’s my turn to talk and i start talking. to simplify my thinking process, lets consider that the next word that comes out of my mouth depends on all the previous words that came out of my mouth at the start of my turn.\nnow i would pay attention to all the previous words i uttered and speak the next word.\nIf I am not in the mood to talk to you , i will make small talk to end my sentences quickly and you could predict my response easily\nIf i enjoy talking to you, i pull up all my creativity to make my sentence more interesting.\nNow remember, any word that comes out of my mouth is just from the dictionary of bag of words that i know until that point of time,also called my vocabulary\nWhen i am speaking my next word i can say ,\ni am sampling my next word from my vocabulary basis all my previous words spoken until that point\nNow the same way, LLMs also have their vocabulary: essentially a bunch of words. If you prompt them, they will also sample their next word from their vocabulary (obviously, unless your tokenizer is broken)\nthe way you speak depends upon your mood, the same way the LLM responds depends upon a bunch of numbers which you can change anytime you want\nLets look at some of those sampling methods. Below is a list of methods we are going to discuss\nGreedy Temperature Scaling Top-k Top-P min-P Setup For some hands-on we are gonna use : refer to awesome-chatper-4 and awesome-chapter-5 and weight-loading-from-pytorch-state-dicts\nBelow is the whole setup\nimport torch import torch.nn as nn import tiktoken import numpy as np class LayerNorm(nn.Module): def __init__(self, emb_dim): super().__init__() self.eps = 1e-5 self.scale = nn.Parameter(torch.ones(emb_dim)) self.shift = nn.Parameter(torch.zeros(emb_dim)) def forward(self, x): mean = x.mean(dim=-1, keepdim=True) var = x.var(dim=-1, keepdim=True, unbiased=False) norm_x = (x - mean) / torch.sqrt(var + self.eps) return self.scale * norm_x + self.shift class GELU(nn.Module): def forward(self, x): return 0.5 * x * ( 1 + torch.tanh( torch.sqrt(torch.tensor(2.0 / torch.pi)) * (x + 0.044715 * torch.pow(x, 3)) ) ) class FeedForward(nn.Module): def __init__(self, cfg): super().__init__() self.layers = nn.Sequential( nn.Linear(cfg[\"emb_dim\"], 4 * cfg[\"emb_dim\"]), GELU(), nn.Linear(4 * cfg[\"emb_dim\"], cfg[\"emb_dim\"]), ) def forward(self, x): return self.layers(x) class MultiHeadAttention(nn.Module): def __init__( self, d_in, d_out, context_length, dropout, num_heads, qkv_bias=False, ): super().__init__() assert d_out % num_heads == 0 self.d_out = d_out self.num_heads = num_heads self.head_dim = d_out // num_heads self.W_query = nn.Linear(d_in, d_out, bias=qkv_bias) self.W_key = nn.Linear(d_in, d_out, bias=qkv_bias) self.W_value = nn.Linear(d_in, d_out, bias=qkv_bias) self.out_proj = nn.Linear(d_out, d_out) self.dropout = nn.Dropout(dropout) self.register_buffer( \"mask\", torch.triu( torch.ones(context_length, context_length), diagonal=1 ) ) def forward(self, x,attention_mask=None,past_k=None,past_v=None,use_cache=False): b, num_tokens, d_in = x.shape keys = self.W_key(x) queries = self.W_query(x) values = self.W_value(x) keys = keys.view( b, num_tokens, self.num_heads, self.head_dim ) values = values.view( b, num_tokens, self.num_heads, self.head_dim ) queries = queries.view( b, num_tokens, self.num_heads, self.head_dim ) keys = keys.transpose(1, 2) queries = queries.transpose(1, 2) values = values.transpose(1, 2) attn_scores = queries @ keys.transpose(2, 3) mask_bool = self.mask.bool()[:num_tokens, :num_tokens] # (batch, n_heads, seq_len,seq_len) attn_scores.masked_fill_(mask_bool, -torch.inf) if attention_mask is not None: # shape - (batch,seq_len) # expand to (batch,1,1,seq_len) padding_mask=(attention_mask.unsqueeze(1).unsqueeze(2)) attn_scores=attn_scores.masked_fill( padding_mask==0, -torch.inf ) attn_weights = torch.softmax( attn_scores / keys.shape[-1]**0.5, dim=-1 ) attn_weights = self.dropout(attn_weights) context_vec = (attn_weights @ values).transpose(1, 2) context_vec = context_vec.contiguous().view( b, num_tokens, self.d_out ) context_vec = self.out_proj(context_vec) return context_vec class TransformerBlock(nn.Module): def __init__(self, cfg): super().__init__() self.att = MultiHeadAttention( d_in=cfg[\"emb_dim\"], d_out=cfg[\"emb_dim\"], context_length=cfg[\"context_length\"], num_heads=cfg[\"n_heads\"], dropout=cfg[\"drop_rate\"], qkv_bias=cfg[\"qkv_bias\"], ) self.ff = FeedForward(cfg) self.norm1 = LayerNorm(cfg[\"emb_dim\"]) self.norm2 = LayerNorm(cfg[\"emb_dim\"]) self.drop_shortcut = nn.Dropout(cfg[\"drop_rate\"]) def forward(self, x,attention_mask=None): shortcut = x x = self.norm1(x) x = self.att(x,attention_mask=attention_mask) x = self.drop_shortcut(x) x = x + shortcut shortcut = x x = self.norm2(x) x = self.ff(x) x = self.drop_shortcut(x) x = x + shortcut return x class GPTModel(nn.Module): def __init__(self, cfg): super().__init__() self.tok_emb = nn.Embedding( cfg[\"vocab_size\"], cfg[\"emb_dim\"] ) self.pos_emb = nn.Embedding( cfg[\"context_length\"], cfg[\"emb_dim\"] ) self.drop_emb = nn.Dropout(cfg[\"drop_rate\"]) self.trf_blocks = nn.Sequential( *[TransformerBlock(cfg) for _ in range(cfg[\"n_layers\"])] ) self.final_norm = LayerNorm(cfg[\"emb_dim\"]) self.out_head = nn.Linear( cfg[\"emb_dim\"], cfg[\"vocab_size\"], bias=False ) def forward(self, in_idx,attention_mask=None): batch_size, seq_len = in_idx.shape tok_embeds = self.tok_emb(in_idx) pos_embeds = self.pos_emb( torch.arange(seq_len, device=in_idx.device) ) x = tok_embeds + pos_embeds x = self.drop_emb(x) for block in self.trf_blocks: x=block(x,attention_mask=attention_mask) x = self.final_norm(x) logits = self.out_head(x) return logits # GPT2 config GPT2_SMALL_124M = { \"vocab_size\": 50257, \"context_length\": 1024, \"emb_dim\": 768, \"n_heads\": 12, \"n_layers\": 12, \"drop_rate\": 0.0, \"qkv_bias\": True, } GPT2_MEDIUM_355M = { \"vocab_size\": 50257, \"context_length\": 1024, \"emb_dim\": 1024, \"n_heads\": 16, \"n_layers\": 24, \"drop_rate\": 0.0, \"qkv_bias\": True, } GPT2_LARGE_774M = { \"vocab_size\": 50257, \"context_length\": 1024, \"emb_dim\": 1280, \"n_heads\": 20, \"n_layers\": 36, \"drop_rate\": 0.0, \"qkv_bias\": True, } GPT2_XL_1558M = { \"vocab_size\": 50257, \"context_length\": 1024, \"emb_dim\": 1600, \"n_heads\": 25, \"n_layers\": 48, \"drop_rate\": 0.0, \"qkv_bias\": True, } BASE_CONFIG = { \"vocab_size\": 50257, # Vocabulary size \"context_length\": 1024, # Context length \"drop_rate\": 0.0, # Dropout rate \"qkv_bias\": True # Query-key-value bias } model_configs = { \"gpt2-small (124M)\": {\"emb_dim\": 768, \"n_layers\": 12, \"n_heads\": 12}, \"gpt2-medium (355M)\": {\"emb_dim\": 1024, \"n_layers\": 24, \"n_heads\": 16}, \"gpt2-large (774M)\": {\"emb_dim\": 1280, \"n_layers\": 36, \"n_heads\": 20}, \"gpt2-xl (1558M)\": {\"emb_dim\": 1600, \"n_layers\": 48, \"n_heads\": 25}, } CHOOSE_MODEL = \"gpt2-small (124M)\" BASE_CONFIG.update(model_configs[CHOOSE_MODEL]) file_name = \"gpt2-small-124M.pth\" import os import requests url = f\"https://huggingface.co/rasbt/gpt2-from-scratch-pytorch/resolve/main/{file_name}\" if not os.path.exists(file_name): response = requests.get(url, timeout=60) response.raise_for_status() with open(file_name, \"wb\") as f: f.write(response.content) print(f\"Downloaded to {file_name}\") # load weights gpt = GPTModel(BASE_CONFIG) gpt.load_state_dict(torch.load(file_name, weights_only=True)) gpt.eval() device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\") gpt.to(device); gpt import tiktoken torch.manual_seed(123) tokenizer = tiktoken.get_encoding(\"gpt2\") import torch PAD_TOKEN_ID=0 def texts_to_token_ids(texts, tokenizer): encoded = [ tokenizer.encode(text) for text in texts ] max_len = max(len(seq) for seq in encoded) padded=[] attention_masks=[] for seq in encoded: pad_len=max_len-len(seq) padded_seq=[PAD_TOKEN_ID]*pad_len+seq mask=[0]*pad_len+[1]*len(seq) padded.append(padded_seq) attention_masks.append(mask) return ( torch.tensor(padded), torch.tensor(attention_masks) ) def token_ids_to_texts(token_ids, tokenizer): return [ tokenizer.decode(seq.tolist()) for seq in token_ids ] i have made some changes to token to texts and text to tokens to add padding and all, but that is still wip\nyou can just use those from chapter-4 and chapter-5 from Build a Large Language Model From Scratch book by Sebastian Raschka\nSampling Methods Greedy this is the simplest, most deterministic approach (boringggg)\nhere ,there is less of sampling happening and more of choose the most likely answer\nWorking model scans the probability distribution and strictly selects the token with the highest probability Features Sounds robotically logical, highly predictable fast, computationally cheap,and excellent for tasks requiring strict factual accuracy Code def generate(model, idx,attention_mask,max_new_tokens, context_size, eos_id=None): batch_size=idx.shape[0] finished=torch.zeros( batch_size, dtype=torch.bool, device=idx.device ) for _ in range(max_new_tokens): active_mask=~finished active_indices=torch.nonzero(active_mask,as_tuple=False).squeeze(-1) if len(active_indices)==0: break active_idx=idx[active_indices] active_attention_mask=attention_mask[active_indices] idx_cond=active_idx[:,-context_size:] attn_cond=active_attention_mask[:, -context_size:] with torch.no_grad(): logits=model(idx_cond,attention_mask=attn_cond) # only select the last token - newly generated token logits=logits[:,-1,:] idx_next=torch.argmax(logits,dim=-1,keepdim=True) new_tokens=torch.full( (batch_size,1), eos_id if eos_id is not None else 0, dtype=idx.dtype, device=idx.device ) new_tokens[active_indices]=idx_next idx=torch.cat((idx,new_tokens),dim=1) new_attention=torch.zeros( (batch_size,1), dtype=attention_mask.dtype, device=attention_mask.device ) new_attention[active_indices]=1 attention_mask=torch.cat((attention_mask,new_attention),dim=1) if eos_id is not None: newly_finished = ( idx_next.squeeze(-1) == eos_id ) finished[active_indices]|=newly_finished if finished.all(): break return idx pay attention to this line:\nidx_next=torch.argmax(logits,dim=-1,keepdim=True)\nthat is the whole sampling in the greedy method\ni have made some changes to include early stopping and including attention masks, different from what that is given in sebastian’s github. but yeah you can ignore them, not needed for now\nlet’s generate some text, the greedy way\ninput_ids, attention_mask = texts_to_token_ids( [ \"Every effort moves\", \"practice makes man\" ], tokenizer ) input_ids = input_ids.to(device) attention_mask = attention_mask.to(device) token_ids = generate( model=gpt, idx=input_ids, attention_mask=attention_mask, max_new_tokens=30, context_size=BASE_CONFIG[\"context_length\"], eos_id=tokenizer.eot_token ) print(\"generated output: \\n\") for i,out in enumerate(token_ids_to_texts(token_ids,tokenizer)): print(f\"\"\"{i+1}. \\n{out}\\n\"\"\") generated output: 1. Every effort moves forward, but it's not enough. \"I'm not going to sit here and say, 'I'm not going to do this,' 2. practice makes man's life easier. The first step is to understand the concept of \"self-awareness.\" Self-awareness is the ability to recognize Temperature Scaling this does not actually select the token, as greedy does it changes the shape of the probability distribution before we select the token parameter: T will be used in our softmax equation Working if T=1.0 -\u003e its the default state - probabilities remain unchanged T\u003c1.0 -\u003e makes distribution sharper - amplifies the differences between the logits rich gets richer, and top choice dominates approaches greedy as T nears 0 T\u003e1.0 - flattens the distribution, the math minimizes the differences boosting the probabilites of obscure , low-ranked tokens Features this is bascially the model’s creativity or hallucination dial gives granual control over the predictability of the output High temperatures (e.g., T \u003e 1.2) will often cause the model to output complete gibberish by assigning too much probability to nonsensical tokens. Standard sampling with temperature still leaves a tiny probability that the model might pick the absolute worst token in the vocabulary Code def generate(model, idx, attention_mask,max_new_tokens, context_size,temperature=0.0, eos_id=None): batch_size=idx.shape[0] finished=torch.zeros( batch_size, dtype=torch.bool, device=idx.device ) for _ in range(max_new_tokens): active_mask=~finished active_indices=torch.nonzero(active_mask,as_tuple=False).squeeze(-1) if len(active_indices)==0: break active_idx=idx[active_indices] active_attention_mask=attention_mask[active_indices] idx_cond=active_idx[:,-context_size:] attn_cond=active_attention_mask[:, -context_size:] with torch.no_grad(): logits=model(idx_cond,attention_mask=attn_cond) # only select the last token - newly generated token logits=logits[:,-1,:] ###### code block change ###### if temperature\u003e0.0: logits=logits/temperature logits=logits-logits.max(dim=-1,keepdim=True).values probs=torch.softmax(logits,dim=-1) idx_next=torch.multinomial(probs,num_samples=1) else: # it temp is 0. its same as greedy idx_next=torch.argmax(logits,dim=-1,keepdim=True) ###### code block change ###### new_tokens=torch.full( (batch_size,1), eos_id if eos_id is not None else 0, dtype=idx.dtype, device=idx.device ) new_tokens[active_indices]=idx_next idx=torch.cat((idx,new_tokens),dim=1) new_attention=torch.zeros( (batch_size,1), dtype=attention_mask.dtype, device=attention_mask.device ) new_attention[active_indices]=1 attention_mask=torch.cat((attention_mask,new_attention),dim=1) if eos_id is not None: newly_finished = ( idx_next.squeeze(-1) == eos_id ) finished[active_indices]|=newly_finished if finished.all(): break return idx focus on\nif temperature\u003e0.0: logits=logits/temperature logits=logits-logits.max(dim=-1,keepdim=True).values probs=torch.softmax(logits,dim=-1) idx_next=torch.multinomial(probs,num_samples=1) we scale the logits and substract the max (for softmax stability) and calculate the probabilities by applying softmax\nusage:\ninput_ids, attention_mask = texts_to_token_ids( [ \"Every effort moves\", \"practice makes man\" ], tokenizer ) input_ids = input_ids.to(device) attention_mask = attention_mask.to(device) token_ids = generate( model=gpt, idx=input_ids, attention_mask=attention_mask, max_new_tokens=30, context_size=BASE_CONFIG[\"context_length\"], temperature=0.5, eos_id=tokenizer.eot_token ) print(\"generated output: \\n\") for i,out in enumerate(token_ids_to_texts(token_ids,tokenizer)): print(f\"\"\"{i+1}. \\n{out}\\n\"\"\") generated output: 1. Every effort moves forward, but a little time needs to be made to get it done. The project is currently in its early stages, and has been a 2. practice makes man-made disasters much more likely. But if you want to know how to prevent a disaster, you need to know how to do it right Top-K Sampling you set a number K the model sorts its output (basically a probability for each of the token) probabilities and throws away everything from K+1 rank downwards redistributes the remaining probability mass among the top K tokens. It then samples from that truncated list. Features controlled randomness it eliminates the long tail of garbage tokens by preventing model from suddenly going completely off the rails - it does so by being very rigid with the prob cutoff if the model is highly confident (one token as 90% prob), the top-k still forces the model to consider the next K-1 terrible options if the model is deeply uncertain , low K might prematurely cutoff perfectly valid words Code def generate(model, idx, attention_mask,max_new_tokens, context_size,top_k=None,temperature=0.0, eos_id=None): batch_size=idx.shape[0] finished=torch.zeros( batch_size, dtype=torch.bool, device=idx.device ) for _ in range(max_new_tokens): active_mask=~finished active_indices=torch.nonzero(active_mask,as_tuple=False).squeeze(-1) if active_indices.numel()==0: break active_idx=idx[active_indices] active_attention_mask=attention_mask[active_indices] idx_cond=active_idx[:,-context_size:] attn_cond=active_attention_mask[:, -context_size:] with torch.no_grad(): logits=model(idx_cond,attention_mask=attn_cond) # only select the last token - newly generated token logits=logits[:,-1,:] ###### code block change ###### if temperature\u003e0.0: logits=logits/temperature if top_k is not None: top_logits,_=torch.topk(logits,top_k) min_val=top_logits[:,-1].unsqueeze(-1) logits=torch.where(logits\u003cmin_val,torch.tensor(float(\"-inf\")).to(logits.device),logits) ###### code block change ###### if temperature\u003e0.0: logits=logits-logits.max(dim=-1,keepdim=True).values probs=torch.softmax(logits,dim=-1) idx_next=torch.multinomial(probs,num_samples=1) else: # it temp is 0. its same as greedy idx_next=torch.argmax(logits,dim=-1,keepdim=True) new_tokens=torch.full( (batch_size,1), eos_id if eos_id is not None else 0, dtype=idx.dtype, device=idx.device ) new_tokens[active_indices]=idx_next idx=torch.cat((idx,new_tokens),dim=1) new_attention=torch.zeros( (batch_size,1), dtype=attention_mask.dtype, device=attention_mask.device ) new_attention[active_indices]=1 attention_mask=torch.cat((attention_mask,new_attention),dim=1) if eos_id is not None: newly_finished = ( idx_next.squeeze(-1) == eos_id ) finished[active_indices]|=newly_finished if finished.all(): break return idx usage:\ninput_ids, attention_mask = texts_to_token_ids( [ \"Every effort moves\", \"practice makes man\" ], tokenizer ) input_ids = input_ids.to(device) attention_mask = attention_mask.to(device) token_ids = generate( model=gpt, idx=input_ids, attention_mask=attention_mask, max_new_tokens=30, context_size=BASE_CONFIG[\"context_length\"], top_k=40, temperature=0.5, eos_id=tokenizer.eot_token ) print(\"generated output: \\n\") for i,out in enumerate(token_ids_to_texts(token_ids,tokenizer)): print(f\"\"\"{i+1}. \\n{out}\\n\"\"\") generated output: 1. Every effort moves forward. I'm hopeful that we will be able to do this,\" said one of the people. The group plans to hold a meeting at 2. practice makes man a better leader. The problem is, there is no such thing as a perfect leader. You have to start somewhere. You have Top-P (Nucleus Sampling) this fixes the rigidity of the Top-K by using dynamic cutoff based on probability mass, rather than fixed number of tokens Working you set a percentage top_p:0.9, i.e. 90% model sorts the tokens by probability and keeps adding them to a pool until the cumulative sum of their probs hits 90% if model is highly confident: it will take less tokens to reach 90% if the model is uncertain: it will take more tokens to reach 90% Features this is kind of a context-aware filtering rather a rigid number of tokens superior and produces more natural sounding, diverse text Code def generate(model, idx, attention_mask,max_new_tokens, context_size,top_p=None,top_k=None,temperature=0.0, eos_id=None): batch_size=idx.shape[0] finished=torch.zeros( batch_size, dtype=torch.bool, device=idx.device ) for _ in range(max_new_tokens): active_mask=~finished active_indices=torch.nonzero(active_mask,as_tuple=False).squeeze(-1) if active_indices.numel()==0: break active_idx=idx[active_indices] active_attention_mask=attention_mask[active_indices] idx_cond=active_idx[:,-context_size:] attn_cond=active_attention_mask[:, -context_size:] with torch.no_grad(): logits=model(idx_cond,attention_mask=attn_cond) # only select the last token - newly generated token logits=logits[:,-1,:] if temperature\u003e0.0: logits=logits/temperature if top_k is not None: # only cares about ranking not probs top_logits,_=torch.topk(logits,top_k) min_val=top_logits[:,-1].unsqueeze(-1) logits=torch.where(logits\u003cmin_val,torch.tensor(float(\"-inf\")).to(logits.device),logits) ###### code block change ###### if top_p is not None: # renormalize the remaining tokens probs probs=torch.softmax(logits,dim=-1) sorted_probs,sorted_indices=torch.sort( probs, descending=True, dim=-1 ) cumulative_probs=torch.cumsum(sorted_probs,dim=-1) sorted_indices_to_remove=cumulative_probs\u003etop_p # shift by one - include the token that actually crossed # the threshold sorted_indices_to_remove[..., 1:]=sorted_indices_to_remove[..., :-1].clone() sorted_indices_to_remove[..., 0] = False indices_to_remove=torch.zeros_like(logits,dtype=torch.bool) indices_to_remove.scatter_( dim=-1, index=sorted_indices, src=sorted_indices_to_remove ) logits = logits.masked_fill( indices_to_remove, float(\"-inf\") ) ###### code block change ###### if temperature\u003e0.0: logits=logits-logits.max(dim=-1,keepdim=True).values probs=torch.softmax(logits,dim=-1) idx_next=torch.multinomial(probs,num_samples=1) else: # it temp is 0. its same as greedy idx_next=torch.argmax(logits,dim=-1,keepdim=True) new_tokens=torch.full( (batch_size,1), eos_id if eos_id is not None else 0, dtype=idx.dtype, device=idx.device ) new_tokens[active_indices]=idx_next idx=torch.cat((idx,new_tokens),dim=1) new_attention=torch.zeros( (batch_size,1), dtype=attention_mask.dtype, device=attention_mask.device ) new_attention[active_indices]=1 attention_mask=torch.cat((attention_mask,new_attention),dim=1) if eos_id is not None: newly_finished = ( idx_next.squeeze(-1) == eos_id ) finished[active_indices]|=newly_finished if finished.all(): break return idx usage:\ninput_ids, attention_mask = texts_to_token_ids( [ \"Every effort moves\", \"practice makes man\" ], tokenizer ) input_ids = input_ids.to(device) attention_mask = attention_mask.to(device) token_ids = generate( model=gpt, idx=input_ids, attention_mask=attention_mask, max_new_tokens=30, context_size=BASE_CONFIG[\"context_length\"], # top_k=40, top_p=0.8, temperature=0.3, eos_id=tokenizer.eot_token ) print(\"generated output: \\n\") for i,out in enumerate(token_ids_to_texts(token_ids,tokenizer)): print(f\"\"\"{i+1}. \\n{out}\\n\"\"\") generated output: 1. Every effort moves forward, but the next step is to try to get the best of the best. \"We have to make sure that we're not going 2. practice makes man's life more difficult, but it's also a good thing. The best way to learn to be a better man is to be a better min-p sampling scales the cutoff relative to the top choice effectively does the job of temperature and top-p combined without needing constant tuning Working you set a min_p:0.1 The model looks at the probability of the absolute top token. The cutoff for all other tokens becomes min_p multiplied by the top token’s probability. If the top token has an 80% chance, any other token must have at least an 8% chance to be considered. If the top token only has a 20% chance, other tokens only need a 2% chance to be considered Features balances the strictness and creativity. aggressively prunes bad options when the model is confident def generate(model, idx, attention_mask,max_new_tokens, context_size,min_p=None,top_p=None,top_k=None,temperature=0.0, eos_id=None): batch_size=idx.shape[0] finished=torch.zeros( batch_size, dtype=torch.bool, device=idx.device ) for _ in range(max_new_tokens): active_mask=~finished active_indices=torch.nonzero(active_mask,as_tuple=False).squeeze(-1) if active_indices.numel()==0: break active_idx=idx[active_indices] active_attention_mask=attention_mask[active_indices] idx_cond=active_idx[:,-context_size:] attn_cond=active_attention_mask[:, -context_size:] with torch.no_grad(): logits=model(idx_cond,attention_mask=attn_cond) # only select the last token - newly generated token # batchsize, 1, logits logits=logits[:,-1,:] if temperature\u003e0.0: logits=logits/temperature if top_k is not None: top_logits,_=torch.topk(logits,top_k) min_val=top_logits[:,-1].unsqueeze(-1) logits=torch.where(logits\u003cmin_val,torch.tensor(float(\"-inf\")).to(logits.device),logits) if top_p is not None: # renormalize the remaining tokens probs probs=torch.softmax(logits,dim=-1) sorted_probs,sorted_indices=torch.sort( probs, descending=True, dim=-1 ) cumulative_probs=torch.cumsum(sorted_probs,dim=-1) sorted_indices_to_remove=cumulative_probs\u003etop_p # shift by one - include the token that actually crossed # the threshold sorted_indices_to_remove[..., 1:]=sorted_indices_to_remove[..., :-1].clone() sorted_indices_to_remove[..., 0] = False indices_to_remove=torch.zeros_like(logits,dtype=torch.bool) indices_to_remove.scatter_( dim=-1, index=sorted_indices, src=sorted_indices_to_remove ) logits = logits.masked_fill( indices_to_remove, float(\"-inf\") ) ###### code block change ###### if min_p is not None: # (batchsize,1,1) probs=torch.softmax(logits,dim=-1) max_prob_values,_=torch.max(probs, dim=-1,keepdim=True) threshold=max_prob_values*min_p indices_to_remove= probs \u003c threshold logits=logits.masked_fill( indices_to_remove, float(\"-inf\") ) ###### code block change ###### # token selection if temperature\u003e0.0: logits=logits-logits.max(dim=-1,keepdim=True).values probs=torch.softmax(logits,dim=-1) idx_next=torch.multinomial(probs,num_samples=1) else: # it temp is 0. its same as greedy idx_next=torch.argmax(logits,dim=-1,keepdim=True) new_tokens=torch.full( (batch_size,1), eos_id if eos_id is not None else 0, dtype=idx.dtype, device=idx.device ) new_tokens[active_indices]=idx_next idx=torch.cat((idx,new_tokens),dim=1) new_attention=torch.zeros( (batch_size,1), dtype=attention_mask.dtype, device=attention_mask.device ) new_attention[active_indices]=1 attention_mask=torch.cat((attention_mask,new_attention),dim=1) if eos_id is not None: newly_finished = ( idx_next.squeeze(-1) == eos_id ) finished[active_indices]|=newly_finished if finished.all(): break return idx usage\ninput_ids, attention_mask = texts_to_token_ids( [ \"Every effort moves\", \"practice makes man\" ], tokenizer ) input_ids = input_ids.to(device) attention_mask = attention_mask.to(device) token_ids = generate( model=gpt, idx=input_ids, attention_mask=attention_mask, max_new_tokens=30, context_size=BASE_CONFIG[\"context_length\"], min_p=0.1, top_p=0.9, temperature=0.7, eos_id=tokenizer.eot_token ) print(\"generated output: \\n\") for i,out in enumerate(token_ids_to_texts(token_ids,tokenizer)): print(f\"\"\"{i+1}. \\n{out}\\n\"\"\") generated output: 1. Every effort moves forward, and we will continue to build on our strong partnership with the United States,\" the statement said. \"We will continue to work closely with our 2. practice makes man's life easier, and it's the best way to get rid of the stress. The best way to get rid of stress is to get Operating Space Temperature and Top-k operate on logits\nalthough top-k can technically operate on probabilities since the rank order doesnot change after softmax but operating on logits is industry standard because it skips calculating exponentials for the grabage tokens you are about to throw away anyway.\nTop-p and min-p operate on probabilities\nand\nTop-p, top-k, min-p won’t actually make a difference while greedy decoding, they only make a difference when temperature \u003e 0.0\nthe general order of applying these sampling methods is as below\nLOGIT SPACE ↓ PROBABILITY SPACE ↓ SAMPLING logits ↓ temperature scaling ↓ top_k ↓ top_p ↓ min_p ↓ softmax ↓ multinomial I plan to cover,\nimplementing KV-cache in the above GPTModel implementation IDK whatever comes to mind after that Sampling Methods\nrepetition penalty presence penalty frequency penalty logit bias bad-word masking forced tokens Decoding Methods\nBeam Search Speculative Decoding Contrastive Search/Decoding in the upcoming blogs.\n",
+  "wordCount" : "3012",
+  "inLanguage": "en",
+  "datePublished": "2026-05-29T21:57:46+05:30",
+  "dateModified": "2026-05-29T21:57:46+05:30",
+  "author":{
+    "@type": "Person",
+    "name": "Cicada"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://arjun118.github.io/technical/sampling_methods/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Cicada's Blog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://arjun118.github.io/favicon.ico"
+    }
+  }
+}
+</script>
 </head>
 <body id="top">
     <header class="header">
     <nav class="header-nav">
         <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="Cicada&#39;s Blog (Alt + H)">Cicada&#39;s Blog</a>
+            <a href="https://arjun118.github.io/" accesskey="h" title="Cicada&#39;s Blog (Alt + H)">Cicada&#39;s Blog</a>
             <div class="logo-switches">
                 <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
                     <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
@@ -106,32 +182,32 @@ You can control this exact behaviour, how randomly you want your LLM to generate
         </div>
         <ul id="menu" class="menu">
             <li>
-                <a href="http://localhost:1313/" title="Home">
+                <a href="https://arjun118.github.io/" title="Home">
                     <span>Home</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/archive/" title="Archive">
+                <a href="https://arjun118.github.io/archive/" title="Archive">
                     <span>Archive</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/tags/" title="Tags">
+                <a href="https://arjun118.github.io/tags/" title="Tags">
                     <span>Tags</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/technical/" title="Technical">
+                <a href="https://arjun118.github.io/technical/" title="Technical">
                     <span>Technical</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/tinkers/" title="Tinkers">
+                <a href="https://arjun118.github.io/tinkers/" title="Tinkers">
                     <span>Tinkers</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/others/" title="Others">
+                <a href="https://arjun118.github.io/others/" title="Others">
                     <span>Others</span>
                 </a>
             </li>
@@ -1296,13 +1372,13 @@ The best way to learn to be a better man is to be a better
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/technical/">Technical</a></li>
+      <li><a href="https://arjun118.github.io/tags/technical/">Technical</a></li>
     </ul>
 
 <ul class="share-buttons">
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Sampling Methods on x"
-            href="https://x.com/intent/tweet/?text=Sampling%20Methods&amp;url=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsampling_methods%2f&amp;hashtags=technical">
+            href="https://x.com/intent/tweet/?text=Sampling%20Methods&amp;url=https%3a%2f%2farjun118.github.io%2ftechnical%2fsampling_methods%2f&amp;hashtags=technical">
             <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M512 62.554 L 512 449.446 C 512 483.97 483.97 512 449.446 512 L 62.554 512 C 28.03 512 0 483.97 0 449.446 L 0 62.554 C 0 28.03 28.029 0 62.554 0 L 449.446 0 C 483.971 0 512 28.03 512 62.554 Z M 269.951 190.75 L 182.567 75.216 L 56 75.216 L 207.216 272.95 L 63.9 436.783 L 125.266 436.783 L 235.9 310.383 L 332.567 436.783 L 456 436.783 L 298.367 228.367 L 432.367 75.216 L 371.033 75.216 Z M 127.633 110 L 164.101 110 L 383.481 400.065 L 349.5 400.065 Z" />
@@ -1311,7 +1387,7 @@ The best way to learn to be a better man is to be a better
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Sampling Methods on linkedin"
-            href="https://www.linkedin.com/shareArticle?mini=true&amp;url=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsampling_methods%2f&amp;title=Sampling%20Methods&amp;summary=Sampling%20Methods&amp;source=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsampling_methods%2f">
+            href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2farjun118.github.io%2ftechnical%2fsampling_methods%2f&amp;title=Sampling%20Methods&amp;summary=Sampling%20Methods&amp;source=https%3a%2f%2farjun118.github.io%2ftechnical%2fsampling_methods%2f">
             <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-288.985,423.278l0,-225.717l-75.04,0l0,225.717l75.04,0Zm270.539,0l0,-129.439c0,-69.333 -37.018,-101.586 -86.381,-101.586c-39.804,0 -57.634,21.891 -67.617,37.266l0,-31.958l-75.021,0c0.995,21.181 0,225.717 0,225.717l75.02,0l0,-126.056c0,-6.748 0.486,-13.492 2.474,-18.315c5.414,-13.475 17.767,-27.434 38.494,-27.434c27.135,0 38.007,20.707 38.007,51.037l0,120.768l75.024,0Zm-307.552,-334.556c-25.674,0 -42.448,16.879 -42.448,39.002c0,21.658 16.264,39.002 41.455,39.002l0.484,0c26.165,0 42.452,-17.344 42.452,-39.002c-0.485,-22.092 -16.241,-38.954 -41.943,-39.002Z" />
@@ -1320,7 +1396,7 @@ The best way to learn to be a better man is to be a better
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Sampling Methods on reddit"
-            href="https://reddit.com/submit?url=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsampling_methods%2f&title=Sampling%20Methods">
+            href="https://reddit.com/submit?url=https%3a%2f%2farjun118.github.io%2ftechnical%2fsampling_methods%2f&title=Sampling%20Methods">
             <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-3.446,265.638c0,-22.964 -18.616,-41.58 -41.58,-41.58c-11.211,0 -21.361,4.457 -28.841,11.666c-28.424,-20.508 -67.586,-33.757 -111.204,-35.278l18.941,-89.121l61.884,13.157c0.756,15.734 13.642,28.29 29.56,28.29c16.407,0 29.706,-13.299 29.706,-29.701c0,-16.403 -13.299,-29.702 -29.706,-29.702c-11.666,0 -21.657,6.792 -26.515,16.578l-69.105,-14.69c-1.922,-0.418 -3.939,-0.042 -5.585,1.036c-1.658,1.073 -2.811,2.761 -3.224,4.686l-21.152,99.438c-44.258,1.228 -84.046,14.494 -112.837,35.232c-7.468,-7.164 -17.589,-11.591 -28.757,-11.591c-22.965,0 -41.585,18.616 -41.585,41.58c0,16.896 10.095,31.41 24.568,37.918c-0.639,4.135 -0.99,8.328 -0.99,12.576c0,63.977 74.469,115.836 166.33,115.836c91.861,0 166.334,-51.859 166.334,-115.836c0,-4.218 -0.347,-8.387 -0.977,-12.493c14.564,-6.47 24.735,-21.034 24.735,-38.001Zm-119.474,108.193c-20.27,20.241 -59.115,21.816 -70.534,21.816c-11.428,0 -50.277,-1.575 -70.522,-21.82c-3.007,-3.008 -3.007,-7.882 0,-10.889c3.003,-2.999 7.882,-3.003 10.885,0c12.777,12.781 40.11,17.317 59.637,17.317c19.522,0 46.86,-4.536 59.657,-17.321c3.016,-2.999 7.886,-2.995 10.885,0.008c3.008,3.011 3.003,7.882 -0.008,10.889Zm-5.23,-48.781c-16.373,0 -29.701,-13.324 -29.701,-29.698c0,-16.381 13.328,-29.714 29.701,-29.714c16.378,0 29.706,13.333 29.706,29.714c0,16.374 -13.328,29.698 -29.706,29.698Zm-160.386,-29.702c0,-16.381 13.328,-29.71 29.714,-29.71c16.369,0 29.689,13.329 29.689,29.71c0,16.373 -13.32,29.693 -29.689,29.693c-16.386,0 -29.714,-13.32 -29.714,-29.693Z" />
@@ -1329,7 +1405,7 @@ The best way to learn to be a better man is to be a better
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Sampling Methods on facebook"
-            href="https://facebook.com/sharer/sharer.php?u=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsampling_methods%2f">
+            href="https://facebook.com/sharer/sharer.php?u=https%3a%2f%2farjun118.github.io%2ftechnical%2fsampling_methods%2f">
             <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-106.468,0l0,-192.915l66.6,0l12.672,-82.621l-79.272,0l0,-53.617c0,-22.603 11.073,-44.636 46.58,-44.636l36.042,0l0,-70.34c0,0 -32.71,-5.582 -63.982,-5.582c-65.288,0 -107.96,39.569 -107.96,111.204l0,62.971l-72.573,0l0,82.621l72.573,0l0,192.915l-191.104,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Z" />
@@ -1338,7 +1414,7 @@ The best way to learn to be a better man is to be a better
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Sampling Methods on whatsapp"
-            href="https://api.whatsapp.com/send?text=Sampling%20Methods%20-%20http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsampling_methods%2f">
+            href="https://api.whatsapp.com/send?text=Sampling%20Methods%20-%20https%3a%2f%2farjun118.github.io%2ftechnical%2fsampling_methods%2f">
             <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-58.673,127.703c-33.842,-33.881 -78.847,-52.548 -126.798,-52.568c-98.799,0 -179.21,80.405 -179.249,179.234c-0.013,31.593 8.241,62.428 23.927,89.612l-25.429,92.884l95.021,-24.925c26.181,14.28 55.659,21.807 85.658,21.816l0.074,0c98.789,0 179.206,-80.413 179.247,-179.243c0.018,-47.895 -18.61,-92.93 -52.451,-126.81Zm-126.797,275.782l-0.06,0c-26.734,-0.01 -52.954,-7.193 -75.828,-20.767l-5.441,-3.229l-56.386,14.792l15.05,-54.977l-3.542,-5.637c-14.913,-23.72 -22.791,-51.136 -22.779,-79.287c0.033,-82.142 66.867,-148.971 149.046,-148.971c39.793,0.014 77.199,15.531 105.329,43.692c28.128,28.16 43.609,65.592 43.594,105.4c-0.034,82.149 -66.866,148.983 -148.983,148.984Zm81.721,-111.581c-4.479,-2.242 -26.499,-13.075 -30.604,-14.571c-4.105,-1.495 -7.091,-2.241 -10.077,2.241c-2.986,4.483 -11.569,14.572 -14.182,17.562c-2.612,2.988 -5.225,3.364 -9.703,1.12c-4.479,-2.241 -18.91,-6.97 -36.017,-22.23c-13.314,-11.876 -22.304,-26.542 -24.916,-31.026c-2.612,-4.484 -0.279,-6.908 1.963,-9.14c2.016,-2.007 4.48,-5.232 6.719,-7.847c2.24,-2.615 2.986,-4.484 4.479,-7.472c1.493,-2.99 0.747,-5.604 -0.374,-7.846c-1.119,-2.241 -10.077,-24.288 -13.809,-33.256c-3.635,-8.733 -7.327,-7.55 -10.077,-7.688c-2.609,-0.13 -5.598,-0.158 -8.583,-0.158c-2.986,0 -7.839,1.121 -11.944,5.604c-4.105,4.484 -15.675,15.32 -15.675,37.364c0,22.046 16.048,43.342 18.287,46.332c2.24,2.99 31.582,48.227 76.511,67.627c10.685,4.615 19.028,7.371 25.533,9.434c10.728,3.41 20.492,2.929 28.209,1.775c8.605,-1.285 26.499,-10.833 30.231,-21.295c3.732,-10.464 3.732,-19.431 2.612,-21.298c-1.119,-1.869 -4.105,-2.99 -8.583,-5.232Z" />
@@ -1347,7 +1423,7 @@ The best way to learn to be a better man is to be a better
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Sampling Methods on telegram"
-            href="https://telegram.me/share/url?text=Sampling%20Methods&amp;url=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsampling_methods%2f">
+            href="https://telegram.me/share/url?text=Sampling%20Methods&amp;url=https%3a%2f%2farjun118.github.io%2ftechnical%2fsampling_methods%2f">
             <svg version="1.1" xml:space="preserve" viewBox="2 2 28 28" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M26.49,29.86H5.5a3.37,3.37,0,0,1-2.47-1,3.35,3.35,0,0,1-1-2.47V5.48A3.36,3.36,0,0,1,3,3,3.37,3.37,0,0,1,5.5,2h21A3.38,3.38,0,0,1,29,3a3.36,3.36,0,0,1,1,2.46V26.37a3.35,3.35,0,0,1-1,2.47A3.38,3.38,0,0,1,26.49,29.86Zm-5.38-6.71a.79.79,0,0,0,.85-.66L24.73,9.24a.55.55,0,0,0-.18-.46.62.62,0,0,0-.41-.17q-.08,0-16.53,6.11a.59.59,0,0,0-.41.59.57.57,0,0,0,.43.52l4,1.24,1.61,4.83a.62.62,0,0,0,.63.43.56.56,0,0,0,.4-.17L16.54,20l4.09,3A.9.9,0,0,0,21.11,23.15ZM13.8,20.71l-1.21-4q8.72-5.55,8.78-5.55c.15,0,.23,0,.23.16a.18.18,0,0,1,0,.06s-2.51,2.3-7.52,6.8Z" />
@@ -1356,7 +1432,7 @@ The best way to learn to be a better man is to be a better
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Sampling Methods on ycombinator"
-            href="https://news.ycombinator.com/submitlink?t=Sampling%20Methods&u=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsampling_methods%2f">
+            href="https://news.ycombinator.com/submitlink?t=Sampling%20Methods&u=https%3a%2f%2farjun118.github.io%2ftechnical%2fsampling_methods%2f">
             <svg version="1.1" xml:space="preserve" width="30px" height="30px" viewBox="0 0 512 512" fill="currentColor"
                 xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape">
                 <path
@@ -1371,7 +1447,7 @@ The best way to learn to be a better man is to be a better
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">Cicada&#39;s Blog</a></span> · 
+        <span>&copy; 2026 <a href="https://arjun118.github.io/">Cicada&#39;s Blog</a></span> · 
 
     
     

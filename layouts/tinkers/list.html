@@ -64,9 +64,18 @@
     {{- end }}
 
     <div class="project-card-body">
-      <h2 class="project-card-title">
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      </h2>
+      <div class="project-card-header">
+        <h2 class="project-card-title">
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </h2>
+        {{- with .Params.status }}
+        {{- $statusClass := lower . | urlize }}
+        <span class="project-status-pill status-{{ $statusClass }}">
+          <span class="status-dot"></span>
+          {{ . }}
+        </span>
+        {{- end }}
+      </div>
       {{- with .Description | default .Summary }}
       <p class="project-card-desc">{{ . | plainify }}</p>
       {{- end }}

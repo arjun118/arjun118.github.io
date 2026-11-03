@@ -2,17 +2,24 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Projects on Cicada&#39;s Blog</title>
-    <link>http://localhost:1313/tinkers/</link>
+    <link>https://arjun118.github.io/tinkers/</link>
     <description>Recent content in Projects on Cicada&#39;s Blog</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 19 Oct 2026 12:00:00 +0530</lastBuildDate>
-    <atom:link href="http://localhost:1313/tinkers/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 03 Nov 2026 23:00:00 +0530</lastBuildDate>
+    <atom:link href="https://arjun118.github.io/tinkers/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>jobq</title>
+      <link>https://arjun118.github.io/tinkers/jobq/</link>
+      <pubDate>Tue, 03 Nov 2026 23:00:00 +0530</pubDate>
+      <guid>https://arjun118.github.io/tinkers/jobq/</guid>
+      <description>A production-grade distributed job queue in Go with PostgreSQL durable leases, retries, and heartbeats.</description>
+    </item>
     <item>
       <title>OCR Lab</title>
-      <link>http://localhost:1313/tinkers/ocr-lab/</link>
+      <link>https://arjun118.github.io/tinkers/ocr-lab/</link>
       <pubDate>Mon, 19 Oct 2026 12:00:00 +0530</pubDate>
-      <guid>http://localhost:1313/tinkers/ocr-lab/</guid>
+      <guid>https://arjun118.github.io/tinkers/ocr-lab/</guid>
       <description>High-Throughput Local Document Intelligence &amp;amp; Hybrid Presentation OCR powered by Indra ONNX Runtime.</description>
     </item>
   </channel>

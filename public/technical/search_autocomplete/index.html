@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="auto">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>Search Autocomplete | Cicada&#39;s Blog</title>
 <meta name="keywords" content="technical, golang">
 <meta name="description" content="
@@ -23,16 +23,16 @@ Dataset
 Format
 every dataset will be formatted into">
 <meta name="author" content="Cicada">
-<link rel="canonical" href="http://localhost:1313/technical/search_autocomplete/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.7d210f1d57fe26c1ca433caa6f2ec6b1f952a6d8fda1f898471f71727c2d89b3.css" integrity="sha256-fSEPHVf&#43;JsHKQzyqby7GsflSptj9ofiYRx9xcnwtibM=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="canonical" href="https://arjun118.github.io/technical/search_autocomplete/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.ff38c610012e70324254cedc1267d9e47ccacb082d1523d5e3d5159d1d99d3b1.css" integrity="sha256-/zjGEAEucDJCVM7cEmfZ5HzKywgtFSPV49UVnR2Z07E=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://arjun118.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://arjun118.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://arjun118.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://arjun118.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://arjun118.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/technical/search_autocomplete/">
+<link rel="alternate" hreflang="en" href="https://arjun118.github.io/technical/search_autocomplete/">
 <noscript>
     <style>
         #theme-toggle,
@@ -79,13 +79,88 @@ every dataset will be formatted into">
     }
 
 </script><script type="module" src="https://ascii.rest/ascii.js"></script>
+<meta property="og:url" content="https://arjun118.github.io/technical/search_autocomplete/">
+  <meta property="og:site_name" content="Cicada&#39;s Blog">
+  <meta property="og:title" content="Search Autocomplete">
+  <meta property="og:description" content="in this blog, i will try to explain how i built a 3-tier search autocomplete system using the google books ngram dataset. the dataset is not an actual search queries dataset, so i will also explain how i curated it.
+we will be building around the problem of designing top k most searched queries.
+Full Code on my github
+Design Decisions we will only be having an english corpus, and we will use unicode code points. our dataset will contain at max 10 mil queries (no reasoning behind this, just a random number) Dataset Format every dataset will be formatted into">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="technical">
+    <meta property="article:published_time" content="2026-09-06T12:03:23+05:30">
+    <meta property="article:modified_time" content="2026-09-06T12:03:23+05:30">
+    <meta property="article:tag" content="Technical">
+    <meta property="article:tag" content="Golang">
 
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Search Autocomplete">
+  <meta name="twitter:description" content="in this blog, i will try to explain how i built a 3-tier search autocomplete system using the google books ngram dataset. the dataset is not an actual search queries dataset, so i will also explain how i curated it.
+we will be building around the problem of designing top k most searched queries.
+Full Code on my github
+Design Decisions we will only be having an english corpus, and we will use unicode code points. our dataset will contain at max 10 mil queries (no reasoning behind this, just a random number) Dataset Format every dataset will be formatted into">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Technical blogs",
+      "item": "https://arjun118.github.io/technical/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Search Autocomplete",
+      "item": "https://arjun118.github.io/technical/search_autocomplete/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Search Autocomplete",
+  "name": "Search Autocomplete",
+  "description": " in this blog, i will try to explain how i built a 3-tier search autocomplete system using the google books ngram dataset. the dataset is not an actual search queries dataset, so i will also explain how i curated it.\nwe will be building around the problem of designing top k most searched queries.\nFull Code on my github\nDesign Decisions we will only be having an english corpus, and we will use unicode code points. our dataset will contain at max 10 mil queries (no reasoning behind this, just a random number) Dataset Format every dataset will be formatted into\n",
+  "keywords": [
+    "technical", "golang"
+  ],
+  "articleBody": " in this blog, i will try to explain how i built a 3-tier search autocomplete system using the google books ngram dataset. the dataset is not an actual search queries dataset, so i will also explain how i curated it.\nwe will be building around the problem of designing top k most searched queries.\nFull Code on my github\nDesign Decisions we will only be having an english corpus, and we will use unicode code points. our dataset will contain at max 10 mil queries (no reasoning behind this, just a random number) Dataset Format every dataset will be formatted into\nphrase\\tfreq where phrase is the actual phrase and freq is the number of times that phrase is searched\ni have tried this with multiple datasets, but the versions of my dataset are roughly 2 V1 [AOL QUERIES] I have used aol_queries you can read about the dataset here - https://en.wikipedia.org/wiki/AOL_search_log_release please note that the dataset is not filtered and has nsfw words. i haven’t filtered it either, and used it as-is. please use it at your discretion one good thing about this dataset is that i don’t need to format it into phrase\\tfreq format, so we can use it directly sample records in the dataset:\ngoogle\t68513 mapquest\t37252 google.com\t29023 ebay\t28715 yahoo.com\t27669 yahoo\t26930 myspace.com\t22000 internet\t21996 map quest\t13366 myspace\t13005 there are exactly 433614 records in this dataset. this should be comfortably doable on my machine (16GB RAM)\nV2 [GOOGLE BOOKS NGRAM DATASET] now this one is a bit tricky i have downloaded all these from - https://storage.googleapis.com/books/ngrams/books/datasetsv3.html raw datasets: googlebooks-eng-all-5gram-20090715-0 googlebooks-eng-all-5gram-20090715-248 googlebooks-eng-all-5gram-20090715-374 googlebooks-eng-all-5gram-20090715-795 googlebooks-eng-fiction-all-2gram-20090715-7 googlebooks-eng-fiction-all-2gram-20090715-24 googlebooks-eng-fiction-all-2gram-20090715-46 googlebooks-eng-fiction-all-2gram-20090715-51 googlebooks-eng-fiction-all-2gram-20090715-59 googlebooks-eng-fiction-all-3gram-20090715-7 googlebooks-eng-fiction-all-3gram-20090715-56 googlebooks-eng-fiction-all-3gram-20090715-156 googlebooks-eng-fiction-all-3gram-20090715-165 googlebooks-eng-fiction-all-3gram-20090715-168 googlebooks-eng-fiction-all-4gram-20090715-125 googlebooks-eng-fiction-all-4gram-20090715-154 googlebooks-eng-fiction-all-4gram-20090715-285 googlebooks-eng-fiction-all-4gram-20090715-307 googlebooks-eng-fiction-all-4gram-20090715-340 googlebooks-eng-fiction-all-4gram-20090715-352 googlebooks-eng-us-all-5gram-20090715-178 googlebooks-eng-us-all-5gram-20090715-344 googlebooks-eng-us-all-5gram-20090715-492 they contain 2-gram, 3-gram, 4-gram, and 5-gram data i talked to deepseek and claude on how to convert these into my dataset format phrase\\tfreq you can find the dataset cleaning and creation code here - github i also have another stage, performed a single time just before my seeding to mongo (will discuss what this is in the arch section) - but it goes something like this if the start of the phrase is not a letter (unicode) or a digit, we remove that phrase - as i observed, this helped me get rid of some illegible phrases starting with parentheses, etc. the existence of these makes sense in this dataset, because the dataset is derived from the google books ngram dataset we convert everything to lowercase - meaning our implementation is not case-sensitive func normalize(s string) string { runes := []rune(strings.TrimSpace(s)) i := 0 for i \u003c len(runes) { r := runes[i] if unicode.IsLetter(r) || unicode.IsDigit(r) { break } i++ } return strings.ToLower(string(runes[i:])) } let’s look at how we get to the clean canonical_sorted.txt, which is in our desired dataset format for direct seeding 1. take the file generated by `preprocess_ngrams` code.eg: `ds.txt` 2. normalize each phrase in `ds.txt` and write to a file `normalized_ds.txt` 3. sort this file lexographically using linux `sort` command 4. aggregate the final file's duplicate queries and write to a final file: `canonical_sorted.txt` sample from canonical_sorted.txt:\n0 \"\" for the\"\t134862 0 ( no pain\t166498 0 ) and after the\t40000 0 ) and the corresponding\t131572 0 ) can be\t783047 0 ) cannot be\t65536 0 ) does not satisfy\t57135 0 ) for the first\t108436 0 ) is equivalent to\t100856 0 ) is positive definite\t58893 we have around 9.6 mil records for our experiment\nwc -l canonical_sorted.txt # 9646759 canonical_sorted.txt Architecture I have iteratively implemented the architecture. i will split it into phases below\nPhase 1: [BASIC TRIE - V1 Dataset] In this phase, we will take the V1 dataset\n❯ wc -l aol_queries.txt # 433614 aol_queries.txt and build a trie. before going into any implementation details, let’s look at how our trie is implemented in go\ntype Reco struct { Word string Freq int64 } type Node struct { Val rune Children map[rune]*Node IsWord bool Freq int64 Top []Reco } type Trie struct { Root *Node K int CacheDepth int } this is just like a basic tree, but a node can have many children. field specifics - what we store - is below\nNode a node in our trie Val: the character this node holds (redundant, no need to store, i just kept this because it gave me clarity while debugging) Children: the children of this node IsWord: will be true if a word is formed until the node Freq: the frequency of this word/phrase from our dataset Top: we cache the top-K most occurring words at this node (using the Reco type, which has the word/phrase and its freq). this is an optimization Trie Root: also a Node with Val=\"\" K: for this phase 1 implementation, we initialize this trie with a number K, the number of suggestions/auto-completes to be returned per query CacheDepth: see point 6 from Node, we limit the depth past which no Top is populated at the node in the trie, so we only cache the shallow nodes. this can be set to the number x, where x is the average number of characters a user types before selecting a suggestion. this helps us save memory when all the queries are answered from an in-memory trie (or prefix-index hash map) Building the Trie func BuildTrie(ipfile string) *Trie { trie := NewTrie() file, err := os.Open(ipfile) if err != nil { panic(\"error opening file,cannot build trie\") } defer file.Close() scanner := bufio.NewScanner(file) for scanner.Scan() { line := strings.TrimSpace(scanner.Text()) phrase, freq, ok := ParseLine(line) if ok { trie.Insert(phrase, freq) } } if err := scanner.Err(); err != nil { panic(fmt.Sprintf(\"failed build trie..%s\", err.Error())) } return trie } we traverse our dataset line by line, parsing each line to give us a phrase and a frequency our insert is also simple func (t *Trie) Insert(s string, freq int64) { // insert and return the freq of the word node := t.Root for _, x := range s { if node.Children == nil { // if the node doesnot have children -lets initialize here node.Children = make(map[rune]*Node) } nextnode, ok := node.Children[x] if !ok { // add new nextnode = NewNode() nextnode.Val = x node.Children[x] = nextnode } node = nextnode } node.IsWord = true node.Freq = freq } with this we can easily search our trie using\nfunc (t *Trie) Search(s string) (bool, bool, int64, *Node) { // search for a string in the trie // first bool -\u003e if the string exists // second bool -\u003e if the string is a word or not node := t.Root for _, x := range s { nextnode, ok := node.Children[x] if !ok { return false, false, 0, nil } node = nextnode } return true, node.IsWord, node.Freq, node } you can find the whole trie implementation here: github_trie.\nPhase 2: [PREFIX INDEX HASH MAP - V1 Dataset] what we will include here is a simple hashmap. every prefix that can be formed while traversing the trie will be a key for the hashmap. the value will be what we want to return when that prefix is typed (the search query), i.e., a list of top-K words. type PrefixIndex map[string][]Reco func NewPrefixIndex() PrefixIndex { return PrefixIndex{} } that’s it, our prefix index is that simple. we can easily build the prefix index from our trie using\nfunc (t *Trie) walkForIndex(node *Node, prefix string, pi PrefixIndex) []Reco { cands := make([][]Reco, 0, len(node.Children)+1) if node.IsWord { cands = append(cands, []Reco{{Word: prefix, Freq: node.Freq}}) } for key, child := range node.Children { cands = append(cands, t.walkForIndex(child, prefix+string(key), pi)) } var top []Reco if len(cands) == 1 { top = cands[0] // already ≤ k meaning sorted } else if len(cands) \u003e 1 { top = mergeTopK(cands, t.K) } pi[prefix] = top return top } notice the mergeTopK, we won’t re-calculate the top-K words for every node, instead we will perform a mergesort on the children’s top-k words\nfunc mergeTopK(lists [][]Reco, k int) []Reco { h := \u0026headHeap{} heap.Init(h) for _, l := range lists { if len(l) \u003e 0 { heap.Push(h, head{l, 0}) } } out := make([]Reco, 0, k) for h.Len() \u003e 0 \u0026\u0026 len(out) \u003c k { t := heap.Pop(h).(head) // take the largest current head out = append(out, t.list[t.idx]) if t.idx+1 \u003c len(t.list) { // that list still has elements? heap.Push(h, head{t.list, t.idx + 1}) // put the next one in the race } } return out } please find the heap definitions here: heap\nsearching and suggesting from our prefix index becomes extremely simple now. we don’t need to traverse anything to get the words to suggest, we just need to ask\nfunc (pi PrefixIndex) Suggest(prefix string) []string { recos, ok := pi[prefix] if !ok { return nil } result := make([]string, 0, len(recos)) for _, r := range recos { result = append(result, r.Word) } return result } but as our dataset becomes large, the number of prefixes we store increases very rapidly, and the performance of prefix-index might become even worse than using the optimized trie.\nwe will discuss these at length in the benchmarks section\nPhase 3: [PREFIX INDEX HASH MAP - SAMPLE OF V2 Dataset (3 mil queries)] i have worked on a sample of the V2 dataset (which has 9.6 mil records), specifically 3 mil queries, and put the trie and prefix-index hash map into memory to test the implementation. while it worked, it almost consumed all the RAM on my machine, which is understandable because of the nature of the data we store (many prefixes for a single phrase and their cache - the top-k words for each prefix)\nso instead of working on that architecture, i have moved to a 3-tier serving architecture, explained below\nPhase 4: [3-TIER SERVING] The three tiers in-memory: prefix-index hash map of the n most frequently occurring prefixes (this should ideally be the n most searched queries, by the user, if implementing at a user level) redis: an lfu (least frequently used) cache of the m most frequently occurring prefixes - this should be the most searched in a real-world case db: mongodb collection containing all the required data of our 9.6 mil queries (we will have a robust seeder to seed the db) obviously, m » n. we keep a very small subset of queries in memory and a considerable number of prefixes in redis.\nMongoDB we seed our mongodb collection using our V2 dataset, similar to how we did in phases 1 and 2, where we seeded our implementation (trie / prefix-index) using the V1 dataset a record in our mongodb collection will look like [ { _id: ObjectId('6a9d1523913c9ac792f99562'), prefix: 't', top: [ { word: 'to the', freq: Long('6720554310') }, { word: 'to his', freq: Long('3844455287') }, { word: 'to him', freq: Long('3484776154') }, { word: 'the second', freq: Long('2717181751') }, { word: 'the fact', freq: Long('2654935890') }, { word: 'to that', freq: Long('2565932938') }, { word: 'their', freq: Long('2328023435') }, { word: 'this\"', freq: Long('2323063288') }, { word: 'tell you', freq: Long('2035448917') }, { word: 'they are', freq: Long('1903789632') } ] } ] you can easily draw parallels between our prefix-index hash map version and how we store our records in mongodb.\nSeeder - Working Definitions our seeder is simple, recursive, and concurrent. let’s introduce 3 terms now\nbucket: we will have a bucket for a prefix bucket metrics: the metrics that define the bucket type BucketMetrics struct { Prefix string Start int64 End int64 DistinctPrefixes int64 } as you can see, we can identify which prefix a bucket belongs to using the Prefix field.\nbuild: building a prefix-index hash map for each bucket. this is what we will execute concurrently (using goroutines to build BucketMetrics for each prefix) merge: merging the prefix-index we built into mongo (why merge instead of write/insert is explained below) Why Recursive all the buckets, say all the phrases that start with a, b, c … z, do not contribute a similar number of prefixes. we will have a zipf-ish distribution in our V2 dataset, look at the number of phrases that start with each character:\n0 1294 1 35060 2 15410 3 9243 4 6518 5 5534 6 4372 7 3567 8 3480 9 2906 a 1081054 b 463271 c 481223 d 315831 e 264935 f 383647 g 185792 h 498113 i 605340 j 58559 k 55729 l 263414 m 404064 n 219218 o 611757 p 396727 q 23578 r 271870 s 692986 t 1420702 u 117667 v 83098 w 570821 x 2504 y 82832 z 4643 now the distinct prefixes contributed by each bucket will definitely be more, and if we proceed to build the prefix index for that bucket - where we need to store all the distinct prefixes and their top-k words - that definitely won’t fit in my system memory.\nsolution?: split each bucket until we can fit the prefix-index hash map built for that bucket in memory\nbut how do we split, and how do we estimate memory? enter our tiny experiment to find out whether we can proceed to build a bucket or split it further\nMemory Estimation you can find the end to end code here: mem_est\nwhat we do is,\ntake a sample from the V2 dataset (here i took 2 samples - 1 mil and 3 mil records) goal: roughly estimate the bytes per prefix needed to store a prefix + its top-k words (the words here will be Word and Freq, exactly what we use in our seeder).\nthis makes life easier, because we only need to calculate the distinct prefixes found in a bucket, multiply that by bytesPerPrefix (an estimate we get from above), and check if it falls under our memory budget. if yes, build the prefix index for that bucket, else split further below are the findings\n1M-row dataset K Distinct Prefixes HeapAlloc HeapInuse Sys Bytes / Prefix Total Recos Avg Recos / Prefix 10 9,769,612 1,180.09 MB 1,370.91 MB 1,441.41 MB 126.66 12,298,420 1.26 20 9,769,612 1,207.09 MB 1,431.37 MB 1,495.03 MB 129.56 12,935,621 1.32 30 9,769,612 1,207.10 MB 1,456.12 MB 1,621.05 MB 129.56 13,300,024 1.36 40 9,769,612 1,227.30 MB 1,489.61 MB 1,612.36 MB 131.73 13,555,907 1.39 50 9,769,612 1,227.30 MB 1,369.29 MB 1,594.04 MB 131.73 13,751,263 1.41 3M-row dataset K Distinct Prefixes HeapAlloc HeapInuse Sys Bytes / Prefix Total Recos Avg Recos / Prefix 10 26,369,788 2,931.63 MB 3,585.84 MB 3,746.15 MB 116.57 33,943,880 1.29 20 26,369,788 3,013.93 MB 3,573.92 MB 3,716.96 MB 119.85 35,879,985 1.36 30 26,369,788 3,013.91 MB 3,623.60 MB 3,771.91 MB 119.85 36,991,688 1.40 40 26,369,788 3,075.59 MB 3,744.35 MB 3,900.10 MB 122.30 37,769,573 1.43 50 26,369,788 3,075.47 MB 3,838.52 MB 4,011.54 MB 122.29 38,369,444 1.46 we can roughly estimate that bytesPerPrefix will be 125-140. you can choose a number based on your machine’s config. if you want to be conservative, you can also choose 150\nnow, our bucket processing becomes increasingly simple\nfunc processBucket(f *os.File, prefix string, start int64, end int64, collection *mongo.Collection, ctx context.Context) { scanResult := Scan(f, prefix, start, end) for _, child := range scanResult.Children { estimated := float64(child.DistinctPrefixes) * bytesPerPrefix if estimated \u003c= memoryBudget { indexBuildJobs \u003c- child } else { fmt.Printf( \"SPLIT %-10s prefixes=%d estimated=%.2f MB\\n\", child.Prefix, child.DistinctPrefixes, estimated/(1024*1024), ) processBucket( f, child.Prefix, child.Start, child.End, collection, ctx, ) } } } Concurrency we will use go-routines to build our prefix-indexes for different prefixes. but spinning up a new go-routine for every child of a prefix defeats the purpose, and we cannot run our seeder locally like that. so we will have bounded concurrency here\nchannels two buffered channels: 1 for processBucket to enqueue build jobs, and 1 for the index building workers to enqueue results\nvar ( indexBuildJobs = make(chan BucketMetrics, 5) indexResults = make(chan PI, 5) ) workers IndexBuildingWorkers consumes from indexBuildJobs and sends onto indexResults 6 workers at anytime i used const memoryBudget = 500 * MB, a memory budget of 500mb in our seeder. 6 index building workers running at any time ensure that the seeder executes comfortably, leaving headroom for the mongo process and other processes (i will detail these in a future blog) with this config, my system memory usage never exceeds 10GB (i still need to explain why it is 10gb; i will write that in a future blog as learnings, sorry :) ) func IndexBuildingWorkers(path string, wg *sync.WaitGroup) { for range 6 { // there are 6 workers at any time - working on building prefix indexes // each's memory limit is capped to 500mb (done via estimated memory from the processBucket) wg.Go(func() { f, err := os.Open(path) // one handle per worker if err != nil { panic(err) } defer f.Close() for child := range indexBuildJobs { estimated := float64(child.DistinctPrefixes) * bytesPerPrefix fmt.Printf( \"BUILD %-10s prefixes=%d estimated=%.2f MB\\n\", child.Prefix, child.DistinctPrefixes, estimated/(1024*1024), ) pi := buildPrefixIndex(f, child) fmt.Printf(\"QUEUEING - MERGE %-10s prefixes=%d\\n\", child.Prefix, len(pi), ) indexResults \u003c- pi } }) } } the buildPrefixIndex is similar to how we built our prefix-index in phase 2, but this time without a trie as an intermediate step func buildPrefixIndex(f *os.File, child BucketMetrics) PI { _, err := f.Seek(child.Start, io.SeekStart) if err != nil { panic(err) } limited := io.LimitReader(f, child.End-child.Start) scanner := bufio.NewScanner(limited) pi := make(PI) for scanner.Scan() { phrase, freq, ok := trie.ParseLine(scanner.Text()) if !ok { continue } runeList := []rune(phrase) for i := 1; i \u003c= len(runeList); i++ { pref := string(runeList[:i]) if pi[pref] == nil { hp := \u0026trie.RecHeap{} heap.Init(hp) pi[pref] = hp } if pi[pref].Len() \u003c k { heap.Push(pi[pref], trie.Reco{Word: phrase, Freq: freq}) } else { if pi[pref].Top().Freq \u003c freq { heap.Pop(pi[pref]) heap.Push(pi[pref], trie.Reco{Word: phrase, Freq: freq}) } } } } if scanner.Err() != nil { panic(scanner.Err()) } return pi } MongoMergeWorker func MongoMergeWorker(ctx context.Context, collection *mongo.Collection, done chan struct{}) { for pi := range indexResults { mergeIntoMongo(ctx, collection, pi) } close(done) } our mergeIntoMongo function merges the existing doc for the prefix (if already present in our mongodb collection) with the incoming one, preserving the top-k words. it does this in batches of batchSize=1000. code here: mergeIntoMongo Why only 1 MongoMergeWorker consider this: you are processing with 2 mongo merge workers. one worker is building the prefix-index for bucket th, and the other is building the prefix-index for bucket to.\nboth will update the document for prefix=t (they will update its top-k words). without proper locking semantics they will race, causing lost updates and race conditions. this can be solved by partitioning our mongo instance and having different mongo merge workers update different shards. i haven’t done that in this architecture, so i will include it in the next steps.\nScan given a prefix, our Scan function scans the file (our V2 dataset) to find the children bucket boundaries and returns a ScanResult which processBucket can use\ntype ScanResult struct { Children []BucketMetrics } func Scan(f *os.File, prefix string, start int64, end int64) ScanResult { _, err := f.Seek(start, io.SeekStart) if err != nil { panic(err) } limited := io.LimitReader(f, end-start) scanner := bufio.NewScanner(limited) prefixRunes := []rune(prefix) prefixLen := len(prefixRunes) var children []BucketMetrics var currentChild string var childStart int64 var childDP int64 childDP = 1 prevPhrase := \"\" var offset int64 for scanner.Scan() { line := scanner.Text() //advance offset lineSize := int64(len(line) + 1) offset += lineSize phrase, _, ok := trie.ParseLine(line) if !ok { continue } runes := []rune(phrase) // processing children, if have no extra text after the prefix for the current prefix, lets continue if len(runes) \u003c= prefixLen { continue } // if the prefix of the current phrase doesnot equal to prefix // continue - ideally this should not happend if we have built our canonical sorted dataset correclty - safety check if prefixLen \u003e 0 \u0026\u0026 !strings.HasPrefix(phrase, prefix) { panic(fmt.Sprintf( \"phrase %q outside prefix bucket %q\", phrase, prefix, )) } // child= prefix + next rune. child := string(runes[:prefixLen+1]) // new child bucket // but here the currentCHild is techncially previousChild isnt it? if child != currentChild { // complete prev child if currentChild != \"\" { children = append(children, BucketMetrics{ Prefix: currentChild, Start: childStart, End: start + offset - lineSize, DistinctPrefixes: childDP, }) } //new child currentChild = child // since we already increased the offset, we need to substract the lineSize from offset to get the start of the // new child childStart = start + offset - lineSize childDP = 0 // reset lcp for every child. prevPhrase = \"\" } // count new distinct prefixes childDP += int64( len(runes) - max(prefixLen+1, lcp(phrase, prevPhrase)), ) prevPhrase = phrase } if err := scanner.Err(); err != nil { panic(err) } //close final child if currentChild != \"\" { children = append(children, BucketMetrics{ Prefix: currentChild, Start: childStart, End: start + offset, DistinctPrefixes: childDP, }) } return ScanResult{ Children: children, } } Buckets Processed I have tried to visualize part of the bucket recursive splitting work using graphviz. hope the images below make sense\nonly the buckets shown in this gallery are split and processed; all the rest are processed in one go, because they fit the memory estimate check out the t bucket for a detailed split Benchmarks [will populate] - you can have a peek at: https://github.com/arjun118/system_design_implementations/blob/main/search_autocomplete/benchmarks.md\nplease note that the benchmarks are only for phases 1 and 2. i will update this section with all the phases\nRequest flow flowchart TD Start([Client requests Suggest prefix]) --\u003e CheckMem{\"1. In-Memory Cache?s.memory.Get prefix\"} %% L1 Memory Hit CheckMem -- \"Hit: ok == true\" --\u003e RetMem[\"Set source = in-memory\"] %% L2 Redis CheckMem -- \"Miss\" --\u003e CheckRedis{\"2. Redis Cache?s.redis.Get prefix\"} CheckRedis -- \"Hit: ok == true\" --\u003e RetRedis[\"Set source = cache\"] %% L3 MongoDB CheckRedis -- \"Miss\" --\u003e CheckDB[\"3. MongoDB Stores.mongo.Get prefix\"] CheckDB --\u003e DBStatus{\"Result?\"} DBStatus -- \"Error / Not Found\" --\u003e RetErr[\"Return nil\"] DBStatus -- \"Success\" --\u003e RetDB[\"Set source = db\"] %% Async write RetDB -.-\u003e Async[\"Async Goroutines.redis.Set prefix, result\"] Async -.-\u003e RedisNode[(Redis)] %% Final formatting RetMem --\u003e Format[\"Extract []string from []Reco\"] RetRedis --\u003e Format RetDB --\u003e Format Format --\u003e Done([Return suggestions, source]) classDef cache fill:#e1f5fe,stroke:#0288d1,stroke-width:1px; classDef db fill:#e8f5e9,stroke:#388e3c,stroke-width:1px; class CheckMem,CheckRedis cache; class CheckDB,DBStatus db; Demo Next Steps query logging + adaptive learning (Mongo/Redis) sharding and parallelizing seeding, and its impact on reads working on an atomic replace architecture where a worker keeps the in-memory state and cache in sync, updating every x mins or something like that ",
+  "wordCount" : "3715",
+  "inLanguage": "en",
+  "datePublished": "2026-09-06T12:03:23+05:30",
+  "dateModified": "2026-09-06T12:03:23+05:30",
+  "author":{
+    "@type": "Person",
+    "name": "Cicada"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://arjun118.github.io/technical/search_autocomplete/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Cicada's Blog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://arjun118.github.io/favicon.ico"
+    }
+  }
+}
+</script>
 </head>
 <body id="top">
     <header class="header">
     <nav class="header-nav">
         <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="Cicada&#39;s Blog (Alt + H)">Cicada&#39;s Blog</a>
+            <a href="https://arjun118.github.io/" accesskey="h" title="Cicada&#39;s Blog (Alt + H)">Cicada&#39;s Blog</a>
             <div class="logo-switches">
                 <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
                     <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
@@ -111,32 +186,32 @@ every dataset will be formatted into">
         </div>
         <ul id="menu" class="menu">
             <li>
-                <a href="http://localhost:1313/" title="Home">
+                <a href="https://arjun118.github.io/" title="Home">
                     <span>Home</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/archive/" title="Archive">
+                <a href="https://arjun118.github.io/archive/" title="Archive">
                     <span>Archive</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/tags/" title="Tags">
+                <a href="https://arjun118.github.io/tags/" title="Tags">
                     <span>Tags</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/technical/" title="Technical">
+                <a href="https://arjun118.github.io/technical/" title="Technical">
                     <span>Technical</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/tinkers/" title="Tinkers">
+                <a href="https://arjun118.github.io/tinkers/" title="Tinkers">
                     <span>Tinkers</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/others/" title="Others">
+                <a href="https://arjun118.github.io/others/" title="Others">
                     <span>Others</span>
                 </a>
             </li>
@@ -1144,14 +1219,14 @@ flowchart TD
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/technical/">Technical</a></li>
-      <li><a href="http://localhost:1313/tags/golang/">Golang</a></li>
+      <li><a href="https://arjun118.github.io/tags/technical/">Technical</a></li>
+      <li><a href="https://arjun118.github.io/tags/golang/">Golang</a></li>
     </ul>
 
 <ul class="share-buttons">
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Search Autocomplete on x"
-            href="https://x.com/intent/tweet/?text=Search%20Autocomplete&amp;url=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsearch_autocomplete%2f&amp;hashtags=technical%2cgolang">
+            href="https://x.com/intent/tweet/?text=Search%20Autocomplete&amp;url=https%3a%2f%2farjun118.github.io%2ftechnical%2fsearch_autocomplete%2f&amp;hashtags=technical%2cgolang">
             <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M512 62.554 L 512 449.446 C 512 483.97 483.97 512 449.446 512 L 62.554 512 C 28.03 512 0 483.97 0 449.446 L 0 62.554 C 0 28.03 28.029 0 62.554 0 L 449.446 0 C 483.971 0 512 28.03 512 62.554 Z M 269.951 190.75 L 182.567 75.216 L 56 75.216 L 207.216 272.95 L 63.9 436.783 L 125.266 436.783 L 235.9 310.383 L 332.567 436.783 L 456 436.783 L 298.367 228.367 L 432.367 75.216 L 371.033 75.216 Z M 127.633 110 L 164.101 110 L 383.481 400.065 L 349.5 400.065 Z" />
@@ -1160,7 +1235,7 @@ flowchart TD
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Search Autocomplete on linkedin"
-            href="https://www.linkedin.com/shareArticle?mini=true&amp;url=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsearch_autocomplete%2f&amp;title=Search%20Autocomplete&amp;summary=Search%20Autocomplete&amp;source=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsearch_autocomplete%2f">
+            href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2farjun118.github.io%2ftechnical%2fsearch_autocomplete%2f&amp;title=Search%20Autocomplete&amp;summary=Search%20Autocomplete&amp;source=https%3a%2f%2farjun118.github.io%2ftechnical%2fsearch_autocomplete%2f">
             <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-288.985,423.278l0,-225.717l-75.04,0l0,225.717l75.04,0Zm270.539,0l0,-129.439c0,-69.333 -37.018,-101.586 -86.381,-101.586c-39.804,0 -57.634,21.891 -67.617,37.266l0,-31.958l-75.021,0c0.995,21.181 0,225.717 0,225.717l75.02,0l0,-126.056c0,-6.748 0.486,-13.492 2.474,-18.315c5.414,-13.475 17.767,-27.434 38.494,-27.434c27.135,0 38.007,20.707 38.007,51.037l0,120.768l75.024,0Zm-307.552,-334.556c-25.674,0 -42.448,16.879 -42.448,39.002c0,21.658 16.264,39.002 41.455,39.002l0.484,0c26.165,0 42.452,-17.344 42.452,-39.002c-0.485,-22.092 -16.241,-38.954 -41.943,-39.002Z" />
@@ -1169,7 +1244,7 @@ flowchart TD
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Search Autocomplete on reddit"
-            href="https://reddit.com/submit?url=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsearch_autocomplete%2f&title=Search%20Autocomplete">
+            href="https://reddit.com/submit?url=https%3a%2f%2farjun118.github.io%2ftechnical%2fsearch_autocomplete%2f&title=Search%20Autocomplete">
             <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-3.446,265.638c0,-22.964 -18.616,-41.58 -41.58,-41.58c-11.211,0 -21.361,4.457 -28.841,11.666c-28.424,-20.508 -67.586,-33.757 -111.204,-35.278l18.941,-89.121l61.884,13.157c0.756,15.734 13.642,28.29 29.56,28.29c16.407,0 29.706,-13.299 29.706,-29.701c0,-16.403 -13.299,-29.702 -29.706,-29.702c-11.666,0 -21.657,6.792 -26.515,16.578l-69.105,-14.69c-1.922,-0.418 -3.939,-0.042 -5.585,1.036c-1.658,1.073 -2.811,2.761 -3.224,4.686l-21.152,99.438c-44.258,1.228 -84.046,14.494 -112.837,35.232c-7.468,-7.164 -17.589,-11.591 -28.757,-11.591c-22.965,0 -41.585,18.616 -41.585,41.58c0,16.896 10.095,31.41 24.568,37.918c-0.639,4.135 -0.99,8.328 -0.99,12.576c0,63.977 74.469,115.836 166.33,115.836c91.861,0 166.334,-51.859 166.334,-115.836c0,-4.218 -0.347,-8.387 -0.977,-12.493c14.564,-6.47 24.735,-21.034 24.735,-38.001Zm-119.474,108.193c-20.27,20.241 -59.115,21.816 -70.534,21.816c-11.428,0 -50.277,-1.575 -70.522,-21.82c-3.007,-3.008 -3.007,-7.882 0,-10.889c3.003,-2.999 7.882,-3.003 10.885,0c12.777,12.781 40.11,17.317 59.637,17.317c19.522,0 46.86,-4.536 59.657,-17.321c3.016,-2.999 7.886,-2.995 10.885,0.008c3.008,3.011 3.003,7.882 -0.008,10.889Zm-5.23,-48.781c-16.373,0 -29.701,-13.324 -29.701,-29.698c0,-16.381 13.328,-29.714 29.701,-29.714c16.378,0 29.706,13.333 29.706,29.714c0,16.374 -13.328,29.698 -29.706,29.698Zm-160.386,-29.702c0,-16.381 13.328,-29.71 29.714,-29.71c16.369,0 29.689,13.329 29.689,29.71c0,16.373 -13.32,29.693 -29.689,29.693c-16.386,0 -29.714,-13.32 -29.714,-29.693Z" />
@@ -1178,7 +1253,7 @@ flowchart TD
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Search Autocomplete on facebook"
-            href="https://facebook.com/sharer/sharer.php?u=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsearch_autocomplete%2f">
+            href="https://facebook.com/sharer/sharer.php?u=https%3a%2f%2farjun118.github.io%2ftechnical%2fsearch_autocomplete%2f">
             <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-106.468,0l0,-192.915l66.6,0l12.672,-82.621l-79.272,0l0,-53.617c0,-22.603 11.073,-44.636 46.58,-44.636l36.042,0l0,-70.34c0,0 -32.71,-5.582 -63.982,-5.582c-65.288,0 -107.96,39.569 -107.96,111.204l0,62.971l-72.573,0l0,82.621l72.573,0l0,192.915l-191.104,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Z" />
@@ -1187,7 +1262,7 @@ flowchart TD
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Search Autocomplete on whatsapp"
-            href="https://api.whatsapp.com/send?text=Search%20Autocomplete%20-%20http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsearch_autocomplete%2f">
+            href="https://api.whatsapp.com/send?text=Search%20Autocomplete%20-%20https%3a%2f%2farjun118.github.io%2ftechnical%2fsearch_autocomplete%2f">
             <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-58.673,127.703c-33.842,-33.881 -78.847,-52.548 -126.798,-52.568c-98.799,0 -179.21,80.405 -179.249,179.234c-0.013,31.593 8.241,62.428 23.927,89.612l-25.429,92.884l95.021,-24.925c26.181,14.28 55.659,21.807 85.658,21.816l0.074,0c98.789,0 179.206,-80.413 179.247,-179.243c0.018,-47.895 -18.61,-92.93 -52.451,-126.81Zm-126.797,275.782l-0.06,0c-26.734,-0.01 -52.954,-7.193 -75.828,-20.767l-5.441,-3.229l-56.386,14.792l15.05,-54.977l-3.542,-5.637c-14.913,-23.72 -22.791,-51.136 -22.779,-79.287c0.033,-82.142 66.867,-148.971 149.046,-148.971c39.793,0.014 77.199,15.531 105.329,43.692c28.128,28.16 43.609,65.592 43.594,105.4c-0.034,82.149 -66.866,148.983 -148.983,148.984Zm81.721,-111.581c-4.479,-2.242 -26.499,-13.075 -30.604,-14.571c-4.105,-1.495 -7.091,-2.241 -10.077,2.241c-2.986,4.483 -11.569,14.572 -14.182,17.562c-2.612,2.988 -5.225,3.364 -9.703,1.12c-4.479,-2.241 -18.91,-6.97 -36.017,-22.23c-13.314,-11.876 -22.304,-26.542 -24.916,-31.026c-2.612,-4.484 -0.279,-6.908 1.963,-9.14c2.016,-2.007 4.48,-5.232 6.719,-7.847c2.24,-2.615 2.986,-4.484 4.479,-7.472c1.493,-2.99 0.747,-5.604 -0.374,-7.846c-1.119,-2.241 -10.077,-24.288 -13.809,-33.256c-3.635,-8.733 -7.327,-7.55 -10.077,-7.688c-2.609,-0.13 -5.598,-0.158 -8.583,-0.158c-2.986,0 -7.839,1.121 -11.944,5.604c-4.105,4.484 -15.675,15.32 -15.675,37.364c0,22.046 16.048,43.342 18.287,46.332c2.24,2.99 31.582,48.227 76.511,67.627c10.685,4.615 19.028,7.371 25.533,9.434c10.728,3.41 20.492,2.929 28.209,1.775c8.605,-1.285 26.499,-10.833 30.231,-21.295c3.732,-10.464 3.732,-19.431 2.612,-21.298c-1.119,-1.869 -4.105,-2.99 -8.583,-5.232Z" />
@@ -1196,7 +1271,7 @@ flowchart TD
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Search Autocomplete on telegram"
-            href="https://telegram.me/share/url?text=Search%20Autocomplete&amp;url=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsearch_autocomplete%2f">
+            href="https://telegram.me/share/url?text=Search%20Autocomplete&amp;url=https%3a%2f%2farjun118.github.io%2ftechnical%2fsearch_autocomplete%2f">
             <svg version="1.1" xml:space="preserve" viewBox="2 2 28 28" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M26.49,29.86H5.5a3.37,3.37,0,0,1-2.47-1,3.35,3.35,0,0,1-1-2.47V5.48A3.36,3.36,0,0,1,3,3,3.37,3.37,0,0,1,5.5,2h21A3.38,3.38,0,0,1,29,3a3.36,3.36,0,0,1,1,2.46V26.37a3.35,3.35,0,0,1-1,2.47A3.38,3.38,0,0,1,26.49,29.86Zm-5.38-6.71a.79.79,0,0,0,.85-.66L24.73,9.24a.55.55,0,0,0-.18-.46.62.62,0,0,0-.41-.17q-.08,0-16.53,6.11a.59.59,0,0,0-.41.59.57.57,0,0,0,.43.52l4,1.24,1.61,4.83a.62.62,0,0,0,.63.43.56.56,0,0,0,.4-.17L16.54,20l4.09,3A.9.9,0,0,0,21.11,23.15ZM13.8,20.71l-1.21-4q8.72-5.55,8.78-5.55c.15,0,.23,0,.23.16a.18.18,0,0,1,0,.06s-2.51,2.3-7.52,6.8Z" />
@@ -1205,7 +1280,7 @@ flowchart TD
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Search Autocomplete on ycombinator"
-            href="https://news.ycombinator.com/submitlink?t=Search%20Autocomplete&u=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fsearch_autocomplete%2f">
+            href="https://news.ycombinator.com/submitlink?t=Search%20Autocomplete&u=https%3a%2f%2farjun118.github.io%2ftechnical%2fsearch_autocomplete%2f">
             <svg version="1.1" xml:space="preserve" width="30px" height="30px" viewBox="0 0 512 512" fill="currentColor"
                 xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape">
                 <path
@@ -1220,7 +1295,7 @@ flowchart TD
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">Cicada&#39;s Blog</a></span> · 
+        <span>&copy; 2026 <a href="https://arjun118.github.io/">Cicada&#39;s Blog</a></span> · 
 
     
     

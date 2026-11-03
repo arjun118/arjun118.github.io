@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="auto">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>Building a Vod Backend in Golang Part 2 | Cicada&#39;s Blog</title>
 <meta name="keywords" content="technical, golang">
 <meta name="description" content="we will be introducing nginx now, as a reverse proxy (acts on behalf of servers to field incoming client requests securely)
@@ -20,16 +20,16 @@ Implementations
 Nginx Reverse Proxy (branch: nginx_reverse_proxy)
 The Provider and the Delivery Will still remain with our minio-instance.">
 <meta name="author" content="Cicada">
-<link rel="canonical" href="http://localhost:1313/technical/building_a_vod_backend_in_golang_part_2/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.7d210f1d57fe26c1ca433caa6f2ec6b1f952a6d8fda1f898471f71727c2d89b3.css" integrity="sha256-fSEPHVf&#43;JsHKQzyqby7GsflSptj9ofiYRx9xcnwtibM=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="canonical" href="https://arjun118.github.io/technical/building_a_vod_backend_in_golang_part_2/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.ff38c610012e70324254cedc1267d9e47ccacb082d1523d5e3d5159d1d99d3b1.css" integrity="sha256-/zjGEAEucDJCVM7cEmfZ5HzKywgtFSPV49UVnR2Z07E=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://arjun118.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://arjun118.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://arjun118.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://arjun118.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://arjun118.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/technical/building_a_vod_backend_in_golang_part_2/">
+<link rel="alternate" hreflang="en" href="https://arjun118.github.io/technical/building_a_vod_backend_in_golang_part_2/">
 <noscript>
     <style>
         #theme-toggle,
@@ -76,13 +76,90 @@ The Provider and the Delivery Will still remain with our minio-instance.">
     }
 
 </script><script type="module" src="https://ascii.rest/ascii.js"></script>
+<meta property="og:url" content="https://arjun118.github.io/technical/building_a_vod_backend_in_golang_part_2/">
+  <meta property="og:site_name" content="Cicada&#39;s Blog">
+  <meta property="og:title" content="Building a Vod Backend in Golang Part 2">
+  <meta property="og:description" content="we will be introducing nginx now, as a reverse proxy (acts on behalf of servers to field incoming client requests securely)
+imma keep the name of the approaches simple
+Nginx Reverse Proxy Nginx Reverse Proxy With Cache X-Accel-Redirect we will be seeing an extra file, nginx.conf and some code changes in the application server.
+Let’s start then
+Implementations Nginx Reverse Proxy (branch: nginx_reverse_proxy) The Provider and the Delivery Will still remain with our minio-instance.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="technical">
+    <meta property="article:published_time" content="2026-06-18T23:54:25+05:30">
+    <meta property="article:modified_time" content="2026-06-18T23:54:25+05:30">
+    <meta property="article:tag" content="Technical">
+    <meta property="article:tag" content="Golang">
 
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Building a Vod Backend in Golang Part 2">
+  <meta name="twitter:description" content="we will be introducing nginx now, as a reverse proxy (acts on behalf of servers to field incoming client requests securely)
+imma keep the name of the approaches simple
+Nginx Reverse Proxy Nginx Reverse Proxy With Cache X-Accel-Redirect we will be seeing an extra file, nginx.conf and some code changes in the application server.
+Let’s start then
+Implementations Nginx Reverse Proxy (branch: nginx_reverse_proxy) The Provider and the Delivery Will still remain with our minio-instance.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Technical blogs",
+      "item": "https://arjun118.github.io/technical/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Building a Vod Backend in Golang Part 2",
+      "item": "https://arjun118.github.io/technical/building_a_vod_backend_in_golang_part_2/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Building a Vod Backend in Golang Part 2",
+  "name": "Building a Vod Backend in Golang Part 2",
+  "description": "we will be introducing nginx now, as a reverse proxy (acts on behalf of servers to field incoming client requests securely)\nimma keep the name of the approaches simple\nNginx Reverse Proxy Nginx Reverse Proxy With Cache X-Accel-Redirect we will be seeing an extra file, nginx.conf and some code changes in the application server.\nLet\u0026rsquo;s start then\nImplementations Nginx Reverse Proxy (branch: nginx_reverse_proxy) The Provider and the Delivery Will still remain with our minio-instance.\n",
+  "keywords": [
+    "technical", "golang"
+  ],
+  "articleBody": "we will be introducing nginx now, as a reverse proxy (acts on behalf of servers to field incoming client requests securely)\nimma keep the name of the approaches simple\nNginx Reverse Proxy Nginx Reverse Proxy With Cache X-Accel-Redirect we will be seeing an extra file, nginx.conf and some code changes in the application server.\nLet’s start then\nImplementations Nginx Reverse Proxy (branch: nginx_reverse_proxy) The Provider and the Delivery Will still remain with our minio-instance.\nIf you remember in our Public Minio storage and delivery (branch: public_minio_hls), we directly access the video from the minio’s playbackURL. eg: http://minio:9000/storage/video/...../object_key.m3u8\nOur storage bucket will be public in this impl\nIt will be the same here, but instead the client makes a request to the nginx URI path. Nginx will fetch the video requested resource for you from our minio-instance.\nlets take a look at the nginx config nginx.conf\nNginx Configuration file in: nginx/nginx.conf\nevents {} http { server{ listen 80; client_max_body_size 500M; location /api/videos { proxy_pass http://backend:8080; proxy_set_header HOST $host; proxy_set_header X-Real-IP $remote_addr; proxy_read_timeout 600s; proxy_send_timeout 600s; } location /media/ { proxy_pass http://minio:9000/; } } } Docker Compose file services: minio: image: quay.io/minio/minio container_name: minio restart: always # Expose these ports during local development/debugging. # In a typical production deployment MinIO lives on a private network # and is accessed only by trusted services (Nginx, backend, workers, etc). # The MinIO Console (9001) is almost never exposed publicly. # The S3 API port (9000) may be exposed if MinIO is being used as the # public delivery layer, but is commonly hidden behind Nginx, a CDN, # or another gateway. [comment- written by AI] # ports: # - \"9000:9000\" # - \"9001:9001\" environment: MINIO_ROOT_USER: adminpass MINIO_ROOT_PASSWORD: adminpass command: server --console-address \":9001\" /data volumes: - ~/minio-data:/data nginx: image: nginx:latest ports: - \"8080:80\" volumes: - ./nginx/nginx.conf:/etc/nginx/nginx.conf depends_on: - backend - minio backend: build: context: . dockerfile: internal/Dockerfile depends_on: - minio any request that matches the uri path - /api/videos will be proxied by nginx to our backend - without stripping the matched prefix: 1. Request url by client: POST `http://localhost:8080/api/videos/.....` 2. Nginx matches the incoming request URI with `/api/videos/` and proxies to our backend on behalf of the client 3. Request made to our application server by nginx: POST `http://backend:8080/api/videos/....` any request that matches the uri path - /media/ will be proxied by nginx to our minio-instance- by stripping the matched prefix Request Lifecycle video bytes never touches our application server. Working run: docker compose up --build curl -H \"Authorization:Bearer secret\" -X POST http://localhost:8080/api/videos -F \"file=@/path/to/you/video.mp4\" i have implemented a simple middle to mimic authentication which i will cover in the last part when we get to cookie for video-access. notice the server as `nginx:1.31.2` from our response headers in for the request to `playlist0.ts` - reverse proxy in action Nginx Reverse Proxy Cache (branch: nginx_reverse_proxy_cache) docker files, provider, delivery - all else remain the same except for nginx.conf The only change for this implementation will be with the file nginx/nginx.conf\nhere is the configuration file\nevents {} http { log_format cachelog '$remote_addr ' '$request_uri ' '$status ' '$upstream_cache_status'; access_log /var/log/nginx/cache.log cachelog; proxy_cache_path /var/cache/nginx/hls_cache levels=1:2 keys_zone=hls_cache:20m max_size=50g inactive=24h use_temp_path=off; server{ listen 80; client_max_body_size 500M; location / { proxy_pass http://backend:8080/; } location /api/videos { proxy_pass http://backend:8080; proxy_set_header HOST $host; proxy_set_header X-Real-IP $remote_addr; proxy_read_timeout 600s; proxy_send_timeout 600s; } location /media/ { proxy_cache hls_cache; proxy_cache_key \"$scheme$proxy_host$request_uri\"; proxy_ignore_headers Cache-Control Expires Set-Cookie; proxy_cache_valid 200 24h; proxy_cache_valid 206 24h; proxy_cache_use_stale error timeout http_500 http_502 http_503 http_504; proxy_cache_background_update on; proxy_cache_lock on; proxy_cache_lock_timeout 10s; proxy_force_ranges on; add_header X-Cache-Status $upstream_cache_status always; proxy_pass http://minio:9000/; } } } Request Lifecycle when the requested object/resource results in a cache miss , nginx will proxy the request to minio-instance and fetch from the source (minio) on proxying response to the client nginx caches the response data. in the diagram , in delivery the green lines show a cache hit and red lines show a cache miss Working observe the first request log - it’s a cache MISS now when i refreshed the page, essentially requesting the same resource again (manifest and video segements) - it’s a cache HIT. hence proxy cache in action X-Accel-Redirect (branch: x_accel_redirect) Provider , Delivery the provider and delivery will remain the same Nginx Configuration events {} http { log_format cachelog '$remote_addr ' '$request_uri ' '$status ' '$upstream_cache_status'; access_log /var/log/nginx/cache.log cachelog; error_log /var/log/nginx/error.log debug; proxy_cache_path /var/cache/nginx/hls_cache levels=1:2 keys_zone=hls_cache:20m max_size=50g inactive=24h use_temp_path=off; server{ listen 80; client_max_body_size 500M; location / { proxy_pass http://backend:8080/; } location /api/videos { proxy_pass http://backend:8080; proxy_set_header HOST $host; proxy_set_header X-Real-IP $remote_addr; proxy_read_timeout 600s; proxy_send_timeout 600s; } location /media/{ # this will be a validating/auth backend now # responds with x-accel-redirect header for nginx to know # that the request is valid and it can serve the file proxy_pass http://backend:8080; proxy_set_header Host $host; proxy_set_header X-Real-IP $remote_addr; } location /_protected/ { internal; proxy_cache hls_cache; proxy_cache_key \"$scheme$proxy_host$uri\"; proxy_ignore_headers Cache-Control Expires Set-Cookie; proxy_cache_valid 200 24h; proxy_cache_valid 206 24h; proxy_cache_use_stale error timeout http_500 http_502 http_503 http_504; proxy_cache_background_update on; proxy_cache_lock on; proxy_cache_lock_timeout 10s; proxy_force_ranges on; add_header X-Cache-Status $upstream_cache_status always; add_header X-Debug-Uri $uri always; proxy_pass http://minio:9000/; } } } Middleware we will introduce authentication middleware.\nin file: internal/middleware/auth.go\npackage middleware import ( \"encoding/json\" \"maps\" \"net/http\" \"strings\" ) func writeJson(w http.ResponseWriter, status int, data any, headers http.Header) error { js, err := json.Marshal(data) if err != nil { return err } js = append(js, '\\n') maps.Copy(w.Header(), headers) w.Header().Set(\"Content-Type\", \"application/json\") w.WriteHeader(status) w.Write(js) return nil } func TokenAuthenticate(next http.Handler) http.Handler { return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { authHeader := r.Header.Get(\"Authorization\") parts := strings.SplitN(authHeader, \" \", 2) if len(parts) != 2 { http.Error(w, \"missing auth header\", http.StatusUnauthorized) return } if parts[0] != \"Bearer\" { http.Error(w, \"invalid auth scheme\", http.StatusUnauthorized) return } if parts[1] != \"supersecret\" { http.Error(w, \"invalid token\", http.StatusUnauthorized) return } next.ServeHTTP(w, r) }) } func CookieAuthenticate(next http.Handler) http.Handler { return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { // Read token from cookie cookie, err := r.Cookie(\"media_access\") if err != nil { http.Error(w, \"missing auth cookie\", http.StatusUnauthorized) return } if cookie.Value != \"supersecret\" { http.Error(w, \"invalid token in cookie\", http.StatusUnauthorized) return } next.ServeHTTP(w, r) }) } we will look at the explanation and usage of these in our server code\nServer lets change see how integrate the middleware and scoped authentication in our application server\nr := chi.NewRouter() r.Use(middleware.Logger) r.Use(middleware.Recoverer) r.Get(\"/health\", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusOK) w.Write([]byte(\"alive\\n\")) }) //our video delivery access will be a cookie-based authentication r.With(routingmiddleware.CookieAuthenticate).Handle(\"/media/*\", \u0026handlers.RedirectHandler{ BucketName: bucketName, }) //and our core application server routes will be token(jwt) based authentication r.Route(\"/api/videos\", func(r chi.Router) { r.Use(routingmiddleware.TokenAuthenticate) r.Post(\"/auth-cookie\", videoHandler.GetAuthCookie) r.Post(\"/\", videoHandler.Upload) // POST /api/videos r.Get(\"/url\", videoHandler.GetURL) // GET /api/videos/url?key=... r.Delete(\"/\", videoHandler.Delete) // DELETE /api/videos?key=... }) server := \u0026http.Server{ Addr: \":8080\", Handler: r, } in a production implementation, the flow will ideally looks like this\nThe goal of this approach is to keep media assets private while ensuring that the Go application is responsible only for authorization, not for serving video bytes.\nAuthentication Flow The client authenticates using their email and password. (we have skipped this part) The backend issues a signed JWT access token. Media Access Cookie Procuring Flow The client exchanges this token for a short-lived, scoped cookie that grants access to video content. The browser automatically sends this cookie with every HLS request (.m3u8 playlists and .ts segments). Client ↓ POST /api/videos/auth-cookie Authorization: Bearer ↓ Go Application ↓ Set-Cookie: media_access= Media Request Flow Client ↓ GET /media/.../playlist.m3u8 ↓ CookieAuthenticate Middleware ↓ RedirectHandler ↓ X-Accel-Redirect: /_protected/videos/... ↓ Nginx Internal Redirect: http://mini:900/videos/... ↓ MinIO ↓ Nginx ↓ Client The Go application:\nValidates the scoped media cookie. Verifies that the user is authorized to access the requested resource. Returns a successful response containing an X-Accel-Redirect header pointing to the internal media location. Example:\nHTTP/1.1 200 OK X-Accel-Redirect: /_protected/videos/.../playlist.m3u8 Internal Media Delivery Nginx is configured with an internal-only location block:\nlocation /_protected/ { internal; # all the caching related stuff proxy_pass http://minio:9000/; } Because the location is marked as internal, clients cannot access it directly.\nAfter receiving the X-Accel-Redirect header, Nginx:\nPerforms an internal redirect to the protected location. Fetches the requested object from MinIO. Streams the response back to the client. Tradeoffs Media objects remain private in storage. Clients never learn the underlying MinIO object URLs. Authorization logic stays centralized in the Go application. Video bytes never flow through the application server. Nginx handles streaming, buffering, range requests, and caching efficiently. Easy migration path to signed URLs, signed cookies, or CDN-based delivery in the future. Request Lifecycle Working no video will be streamed without media_access cookie after cookie is issued, client can access the resource\nClosing That sums up all the implementations. We will look at core architectural changes in the next blogs\n",
+  "wordCount" : "1431",
+  "inLanguage": "en",
+  "datePublished": "2026-06-18T23:54:25+05:30",
+  "dateModified": "2026-06-18T23:54:25+05:30",
+  "author":{
+    "@type": "Person",
+    "name": "Cicada"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://arjun118.github.io/technical/building_a_vod_backend_in_golang_part_2/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Cicada's Blog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://arjun118.github.io/favicon.ico"
+    }
+  }
+}
+</script>
 </head>
 <body id="top">
     <header class="header">
     <nav class="header-nav">
         <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="Cicada&#39;s Blog (Alt + H)">Cicada&#39;s Blog</a>
+            <a href="https://arjun118.github.io/" accesskey="h" title="Cicada&#39;s Blog (Alt + H)">Cicada&#39;s Blog</a>
             <div class="logo-switches">
                 <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
                     <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
@@ -108,32 +185,32 @@ The Provider and the Delivery Will still remain with our minio-instance.">
         </div>
         <ul id="menu" class="menu">
             <li>
-                <a href="http://localhost:1313/" title="Home">
+                <a href="https://arjun118.github.io/" title="Home">
                     <span>Home</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/archive/" title="Archive">
+                <a href="https://arjun118.github.io/archive/" title="Archive">
                     <span>Archive</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/tags/" title="Tags">
+                <a href="https://arjun118.github.io/tags/" title="Tags">
                     <span>Tags</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/technical/" title="Technical">
+                <a href="https://arjun118.github.io/technical/" title="Technical">
                     <span>Technical</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/tinkers/" title="Tinkers">
+                <a href="https://arjun118.github.io/tinkers/" title="Tinkers">
                     <span>Tinkers</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/others/" title="Others">
+                <a href="https://arjun118.github.io/others/" title="Others">
                     <span>Others</span>
                 </a>
             </li>
@@ -694,14 +771,14 @@ The Provider and the Delivery Will still remain with our minio-instance.">
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/technical/">Technical</a></li>
-      <li><a href="http://localhost:1313/tags/golang/">Golang</a></li>
+      <li><a href="https://arjun118.github.io/tags/technical/">Technical</a></li>
+      <li><a href="https://arjun118.github.io/tags/golang/">Golang</a></li>
     </ul>
 
 <ul class="share-buttons">
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Building a Vod Backend in Golang Part 2 on x"
-            href="https://x.com/intent/tweet/?text=Building%20a%20Vod%20Backend%20in%20Golang%20Part%202&amp;url=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f&amp;hashtags=technical%2cgolang">
+            href="https://x.com/intent/tweet/?text=Building%20a%20Vod%20Backend%20in%20Golang%20Part%202&amp;url=https%3a%2f%2farjun118.github.io%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f&amp;hashtags=technical%2cgolang">
             <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M512 62.554 L 512 449.446 C 512 483.97 483.97 512 449.446 512 L 62.554 512 C 28.03 512 0 483.97 0 449.446 L 0 62.554 C 0 28.03 28.029 0 62.554 0 L 449.446 0 C 483.971 0 512 28.03 512 62.554 Z M 269.951 190.75 L 182.567 75.216 L 56 75.216 L 207.216 272.95 L 63.9 436.783 L 125.266 436.783 L 235.9 310.383 L 332.567 436.783 L 456 436.783 L 298.367 228.367 L 432.367 75.216 L 371.033 75.216 Z M 127.633 110 L 164.101 110 L 383.481 400.065 L 349.5 400.065 Z" />
@@ -710,7 +787,7 @@ The Provider and the Delivery Will still remain with our minio-instance.">
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Building a Vod Backend in Golang Part 2 on linkedin"
-            href="https://www.linkedin.com/shareArticle?mini=true&amp;url=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f&amp;title=Building%20a%20Vod%20Backend%20in%20Golang%20Part%202&amp;summary=Building%20a%20Vod%20Backend%20in%20Golang%20Part%202&amp;source=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f">
+            href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2farjun118.github.io%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f&amp;title=Building%20a%20Vod%20Backend%20in%20Golang%20Part%202&amp;summary=Building%20a%20Vod%20Backend%20in%20Golang%20Part%202&amp;source=https%3a%2f%2farjun118.github.io%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f">
             <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-288.985,423.278l0,-225.717l-75.04,0l0,225.717l75.04,0Zm270.539,0l0,-129.439c0,-69.333 -37.018,-101.586 -86.381,-101.586c-39.804,0 -57.634,21.891 -67.617,37.266l0,-31.958l-75.021,0c0.995,21.181 0,225.717 0,225.717l75.02,0l0,-126.056c0,-6.748 0.486,-13.492 2.474,-18.315c5.414,-13.475 17.767,-27.434 38.494,-27.434c27.135,0 38.007,20.707 38.007,51.037l0,120.768l75.024,0Zm-307.552,-334.556c-25.674,0 -42.448,16.879 -42.448,39.002c0,21.658 16.264,39.002 41.455,39.002l0.484,0c26.165,0 42.452,-17.344 42.452,-39.002c-0.485,-22.092 -16.241,-38.954 -41.943,-39.002Z" />
@@ -719,7 +796,7 @@ The Provider and the Delivery Will still remain with our minio-instance.">
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Building a Vod Backend in Golang Part 2 on reddit"
-            href="https://reddit.com/submit?url=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f&title=Building%20a%20Vod%20Backend%20in%20Golang%20Part%202">
+            href="https://reddit.com/submit?url=https%3a%2f%2farjun118.github.io%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f&title=Building%20a%20Vod%20Backend%20in%20Golang%20Part%202">
             <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-3.446,265.638c0,-22.964 -18.616,-41.58 -41.58,-41.58c-11.211,0 -21.361,4.457 -28.841,11.666c-28.424,-20.508 -67.586,-33.757 -111.204,-35.278l18.941,-89.121l61.884,13.157c0.756,15.734 13.642,28.29 29.56,28.29c16.407,0 29.706,-13.299 29.706,-29.701c0,-16.403 -13.299,-29.702 -29.706,-29.702c-11.666,0 -21.657,6.792 -26.515,16.578l-69.105,-14.69c-1.922,-0.418 -3.939,-0.042 -5.585,1.036c-1.658,1.073 -2.811,2.761 -3.224,4.686l-21.152,99.438c-44.258,1.228 -84.046,14.494 -112.837,35.232c-7.468,-7.164 -17.589,-11.591 -28.757,-11.591c-22.965,0 -41.585,18.616 -41.585,41.58c0,16.896 10.095,31.41 24.568,37.918c-0.639,4.135 -0.99,8.328 -0.99,12.576c0,63.977 74.469,115.836 166.33,115.836c91.861,0 166.334,-51.859 166.334,-115.836c0,-4.218 -0.347,-8.387 -0.977,-12.493c14.564,-6.47 24.735,-21.034 24.735,-38.001Zm-119.474,108.193c-20.27,20.241 -59.115,21.816 -70.534,21.816c-11.428,0 -50.277,-1.575 -70.522,-21.82c-3.007,-3.008 -3.007,-7.882 0,-10.889c3.003,-2.999 7.882,-3.003 10.885,0c12.777,12.781 40.11,17.317 59.637,17.317c19.522,0 46.86,-4.536 59.657,-17.321c3.016,-2.999 7.886,-2.995 10.885,0.008c3.008,3.011 3.003,7.882 -0.008,10.889Zm-5.23,-48.781c-16.373,0 -29.701,-13.324 -29.701,-29.698c0,-16.381 13.328,-29.714 29.701,-29.714c16.378,0 29.706,13.333 29.706,29.714c0,16.374 -13.328,29.698 -29.706,29.698Zm-160.386,-29.702c0,-16.381 13.328,-29.71 29.714,-29.71c16.369,0 29.689,13.329 29.689,29.71c0,16.373 -13.32,29.693 -29.689,29.693c-16.386,0 -29.714,-13.32 -29.714,-29.693Z" />
@@ -728,7 +805,7 @@ The Provider and the Delivery Will still remain with our minio-instance.">
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Building a Vod Backend in Golang Part 2 on facebook"
-            href="https://facebook.com/sharer/sharer.php?u=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f">
+            href="https://facebook.com/sharer/sharer.php?u=https%3a%2f%2farjun118.github.io%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f">
             <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-106.468,0l0,-192.915l66.6,0l12.672,-82.621l-79.272,0l0,-53.617c0,-22.603 11.073,-44.636 46.58,-44.636l36.042,0l0,-70.34c0,0 -32.71,-5.582 -63.982,-5.582c-65.288,0 -107.96,39.569 -107.96,111.204l0,62.971l-72.573,0l0,82.621l72.573,0l0,192.915l-191.104,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Z" />
@@ -737,7 +814,7 @@ The Provider and the Delivery Will still remain with our minio-instance.">
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Building a Vod Backend in Golang Part 2 on whatsapp"
-            href="https://api.whatsapp.com/send?text=Building%20a%20Vod%20Backend%20in%20Golang%20Part%202%20-%20http%3a%2f%2flocalhost%3a1313%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f">
+            href="https://api.whatsapp.com/send?text=Building%20a%20Vod%20Backend%20in%20Golang%20Part%202%20-%20https%3a%2f%2farjun118.github.io%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f">
             <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-58.673,127.703c-33.842,-33.881 -78.847,-52.548 -126.798,-52.568c-98.799,0 -179.21,80.405 -179.249,179.234c-0.013,31.593 8.241,62.428 23.927,89.612l-25.429,92.884l95.021,-24.925c26.181,14.28 55.659,21.807 85.658,21.816l0.074,0c98.789,0 179.206,-80.413 179.247,-179.243c0.018,-47.895 -18.61,-92.93 -52.451,-126.81Zm-126.797,275.782l-0.06,0c-26.734,-0.01 -52.954,-7.193 -75.828,-20.767l-5.441,-3.229l-56.386,14.792l15.05,-54.977l-3.542,-5.637c-14.913,-23.72 -22.791,-51.136 -22.779,-79.287c0.033,-82.142 66.867,-148.971 149.046,-148.971c39.793,0.014 77.199,15.531 105.329,43.692c28.128,28.16 43.609,65.592 43.594,105.4c-0.034,82.149 -66.866,148.983 -148.983,148.984Zm81.721,-111.581c-4.479,-2.242 -26.499,-13.075 -30.604,-14.571c-4.105,-1.495 -7.091,-2.241 -10.077,2.241c-2.986,4.483 -11.569,14.572 -14.182,17.562c-2.612,2.988 -5.225,3.364 -9.703,1.12c-4.479,-2.241 -18.91,-6.97 -36.017,-22.23c-13.314,-11.876 -22.304,-26.542 -24.916,-31.026c-2.612,-4.484 -0.279,-6.908 1.963,-9.14c2.016,-2.007 4.48,-5.232 6.719,-7.847c2.24,-2.615 2.986,-4.484 4.479,-7.472c1.493,-2.99 0.747,-5.604 -0.374,-7.846c-1.119,-2.241 -10.077,-24.288 -13.809,-33.256c-3.635,-8.733 -7.327,-7.55 -10.077,-7.688c-2.609,-0.13 -5.598,-0.158 -8.583,-0.158c-2.986,0 -7.839,1.121 -11.944,5.604c-4.105,4.484 -15.675,15.32 -15.675,37.364c0,22.046 16.048,43.342 18.287,46.332c2.24,2.99 31.582,48.227 76.511,67.627c10.685,4.615 19.028,7.371 25.533,9.434c10.728,3.41 20.492,2.929 28.209,1.775c8.605,-1.285 26.499,-10.833 30.231,-21.295c3.732,-10.464 3.732,-19.431 2.612,-21.298c-1.119,-1.869 -4.105,-2.99 -8.583,-5.232Z" />
@@ -746,7 +823,7 @@ The Provider and the Delivery Will still remain with our minio-instance.">
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Building a Vod Backend in Golang Part 2 on telegram"
-            href="https://telegram.me/share/url?text=Building%20a%20Vod%20Backend%20in%20Golang%20Part%202&amp;url=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f">
+            href="https://telegram.me/share/url?text=Building%20a%20Vod%20Backend%20in%20Golang%20Part%202&amp;url=https%3a%2f%2farjun118.github.io%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f">
             <svg version="1.1" xml:space="preserve" viewBox="2 2 28 28" height="30px" width="30px" fill="currentColor">
                 <path
                     d="M26.49,29.86H5.5a3.37,3.37,0,0,1-2.47-1,3.35,3.35,0,0,1-1-2.47V5.48A3.36,3.36,0,0,1,3,3,3.37,3.37,0,0,1,5.5,2h21A3.38,3.38,0,0,1,29,3a3.36,3.36,0,0,1,1,2.46V26.37a3.35,3.35,0,0,1-1,2.47A3.38,3.38,0,0,1,26.49,29.86Zm-5.38-6.71a.79.79,0,0,0,.85-.66L24.73,9.24a.55.55,0,0,0-.18-.46.62.62,0,0,0-.41-.17q-.08,0-16.53,6.11a.59.59,0,0,0-.41.59.57.57,0,0,0,.43.52l4,1.24,1.61,4.83a.62.62,0,0,0,.63.43.56.56,0,0,0,.4-.17L16.54,20l4.09,3A.9.9,0,0,0,21.11,23.15ZM13.8,20.71l-1.21-4q8.72-5.55,8.78-5.55c.15,0,.23,0,.23.16a.18.18,0,0,1,0,.06s-2.51,2.3-7.52,6.8Z" />
@@ -755,7 +832,7 @@ The Provider and the Delivery Will still remain with our minio-instance.">
     </li>
     <li>
         <a target="_blank" rel="noopener noreferrer" aria-label="share Building a Vod Backend in Golang Part 2 on ycombinator"
-            href="https://news.ycombinator.com/submitlink?t=Building%20a%20Vod%20Backend%20in%20Golang%20Part%202&u=http%3a%2f%2flocalhost%3a1313%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f">
+            href="https://news.ycombinator.com/submitlink?t=Building%20a%20Vod%20Backend%20in%20Golang%20Part%202&u=https%3a%2f%2farjun118.github.io%2ftechnical%2fbuilding_a_vod_backend_in_golang_part_2%2f">
             <svg version="1.1" xml:space="preserve" width="30px" height="30px" viewBox="0 0 512 512" fill="currentColor"
                 xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape">
                 <path
@@ -770,7 +847,7 @@ The Provider and the Delivery Will still remain with our minio-instance.">
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">Cicada&#39;s Blog</a></span> · 
+        <span>&copy; 2026 <a href="https://arjun118.github.io/">Cicada&#39;s Blog</a></span> · 
 
     
     

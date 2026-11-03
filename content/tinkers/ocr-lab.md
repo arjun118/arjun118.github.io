@@ -1,6 +1,7 @@
 ---
 title: "OCR Lab"
 date: 2026-10-19T12:00:00+05:30
+status: "Completed"
 description: "High-Throughput Local Document Intelligence & Hybrid Presentation OCR powered by Indra ONNX Runtime."
 github: "https://github.com/arjun118/ocrlab"
 # ascii:
