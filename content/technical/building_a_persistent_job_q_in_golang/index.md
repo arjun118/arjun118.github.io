@@ -1,6 +1,6 @@
 +++
 date = '2026-11-28T15:14:12+05:30'
-draft = true
+draft = false
 title = 'Building a Persistent Job Queue in Golang'
 tags=['technical']
 +++
