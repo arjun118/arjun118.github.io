@@ -1,8 +1,8 @@
 ---
 title: "jobq"
 date: 2026-11-03T23:00:00+05:30
-status: "Building"
-description: "A production-grade distributed job queue in Go with PostgreSQL durable leases, retries, and heartbeats."
+status: "Completed"
+description: "A Go job queue prototype with PostgreSQL persistence, leases, retries, per-queue limits, and a worker SDK."
 github: "https://github.com/arjun118/system_design_implementations/tree/main/jobq"
 ascii:
   piece: "spinners"
@@ -13,18 +13,28 @@ ascii:
 
 ### Overview
 
-**jobq** is a standalone, production-inspired distributed job queue server written in Go. It provides durable job ingestion, worker leases, retries, and failure recovery backed by PostgreSQL.
+**jobq** is a production-inspired job queue prototype written in Go. It stores jobs in PostgreSQL and exposes an HTTP API that producers and workers use to submit, claim, and update jobs. The project is implemented as a single-node service, with the database coordinating leases and claims.
 
-### Architecture & Design
+### What it does
 
-- **Decoupled System**: Queue server acts as standalone infrastructure (like RabbitMQ or SQS) over HTTP; workers run as independent binaries executing business logic.
-- **Durable Persistence**: PostgreSQL-backed job storage with atomic leases, `SKIP LOCKED` worker claims, and exponential backoff retries.
-- **Fault Recovery**: Automatic lease reaper for expired or abandoned worker leases, heartbeat keep-alives, and Dead Letter Queue (DLQ).
-- **Go SDK Client**: Clean client interface for job submission, lease renewal, acknowledgements (`ack`), and failures (`nack`).
+- Accepts jobs with a queue, job type, JSON payload, priority, attempt limit, and optional scheduled run time.
+- Claims runnable jobs using PostgreSQL row locks and `SKIP LOCKED`; claims include a lease owner, expiry, and fencing token.
+- Provides a Go SDK with a worker loop, handler registration, heartbeats, acknowledgements, and failure reporting.
+- Recovers expired leases and retries failed jobs with capped exponential backoff and full jitter. Permanent failures and exhausted jobs move to the dead-letter state.
+- Supports optional per-queue pending-depth and active-lease concurrency limits.
+- Exposes job status, queue statistics, dead-letter inspection and retry endpoints, health checks, and Prometheus metrics.
 
-### Progress & Roadmap
+### Current scope
 
-- [x] **Phase 1**: Job model, REST API ingestion, SDK client
-- [x] **Phase 2**: Worker claim protocol, leases & reaper
-- [x] **Phase 3**: Acknowledgement, retries & dead letter queue
-- [x] **Phase 4**: Heartbeats & lease renewal
+The service and SDK cover the main submit, claim, heartbeat, ack/nack, retry, and observability paths. The repository includes Docker Compose setup, PostgreSQL migrations, integration coverage, and HTTP-based end-to-end workload tools.
+
+This is a learning project and a single-node implementation, not a production-ready managed queue. In particular, the cancel route is present but cancellation behavior is not implemented yet.
+
+### Completed work
+
+- [x] PostgreSQL-backed job submission and migrations
+- [x] Worker claim protocol, leases, heartbeats, and expired-lease recovery
+- [x] Acknowledgements, retries, delayed jobs, and dead-letter handling
+- [x] Per-queue depth and concurrency policies
+- [x] Go SDK worker loop and handler dispatch
+- [x] Health, queue/job inspection, and Prometheus metrics endpoints
